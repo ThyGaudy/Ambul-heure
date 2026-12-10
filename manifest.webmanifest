@@ -1,0 +1,16 @@
+{
+  "name": "Ambul'heure",
+  "short_name": "Ambul'heure",
+  "description": "Relevé du temps de travail : heures normales, heures sup à 25 % et 50 %, primes repas.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#040814",
+  "theme_color": "#040814",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
