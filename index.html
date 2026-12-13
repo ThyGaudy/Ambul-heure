@@ -171,6 +171,7 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
 .bd b{font:600 14.5px "Space Grotesk",sans-serif;line-height:1.2}.bd small{font-size:12px;color:var(--mu);line-height:1.35}.bd em{font-style:normal;font:600 11px "JetBrains Mono",monospace;color:var(--c)}
 .bd.off{opacity:.45}.bd.off .bi{color:#5d6b85;background:none;border-color:#2a3550;box-shadow:none}.bd.off .bi svg{filter:none}.bd.off em{color:var(--mu)}
 @media(max-width:480px){.rd{font-size:28px}.mfig{height:180px}.trph summary{grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:8px;padding:12px}}
+.sup2{display:flex;flex-direction:column}.sup2 i{font-style:normal;white-space:nowrap}
 /* réglages */
 .hcfg summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}.hcfg summary::-webkit-details-marker{display:none}
 .hcfg summary span{font-size:13px;color:var(--mu)}
@@ -296,7 +297,7 @@ function hSum(c){const t=c.tot,cy=c.cy,two=cy.n===2;
  <div style="--c:#00e5ff"><small>Total heures sup</small><b>${hm(c.hs)}</b><span>${two?(cy.fin?"définitif":"provisoire"):"semaine"}</span></div></div>
  <div class="hbar"><i style="width:${pc(c.norm,c)}%;background:#4ea8ff"></i><i style="width:${pc(c.h25,c)}%;background:#ffc84a"></i><i style="width:${pc(c.h50,c)}%;background:#ff5a5f"></i></div>`}
 function hMonth(mc,mo,y){return `<span class="lbl">// Mois de ${MOIS[mo]} ${y}</span>
- <div class="mok"><div style="--c:#00e5ff"><small>Heures effectives</small><b>${hm(mc.tte)}</b></div><div style="--c:#4ea8ff"><small>Jours travaillés</small><b>${mc.days}</b></div><div style="--c:#3dd598"><small>Primes repas</small><b>${mc.pr}</b></div><div style="--c:#00e5ff"><small>Heures sup</small><b>${hm(mc.h25+mc.h50)}</b><span>25 % ${hm(mc.h25)} · 50 % ${hm(mc.h50)}</span></div></div>
+ <div class="mok"><div style="--c:#00e5ff"><small>Heures effectives</small><b>${hm(mc.tte)}</b></div><div style="--c:#4ea8ff"><small>Jours travaillés</small><b>${mc.days}</b></div><div style="--c:#3dd598"><small>Primes repas</small><b>${mc.pr}</b></div><div style="--c:#00e5ff"><small>Heures sup</small><b>${hm(mc.h25+mc.h50)}</b><span class="sup2"><i>25 % ${hm(mc.h25)}</i><i>50 % ${hm(mc.h50)}</i></span></div></div>
  <p class="how">Heures sup du mois : celles des ${HC.cyc===2?"cycles de 2 semaines":"semaines"} qui se terminent en ${MOIS[mo]}.</p>`}
 const pc=(v,c)=>{const mx=Math.max(c.cy.tte,HC.base*60*c.cy.n);return mx?(v*100/mx).toFixed(2):0};
 const ti=(i,f,v)=>`<input type="time" value="${v||""}" data-h="${i}|${f}">`;
