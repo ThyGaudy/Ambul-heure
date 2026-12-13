@@ -1,5 +1,5 @@
 // Permet d'ouvrir l'appli sans réseau. Change le numéro de version à chaque mise à jour.
-const CACHE = "ambulheure-v5";
+const CACHE = "ambulheure-v6";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -17,10 +17,12 @@ self.addEventListener("activate", e => {
 // Réseau d'abord (pour avoir la dernière version), sinon la copie gardée.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  // la vidéo d'ouverture est lue directement par le navigateur (requêtes partielles)
+  if (new URL(e.request.url).pathname.endsWith(".mp4")) return;
   e.respondWith(
     fetch(e.request)
       .then(r => {
-        if (r.ok && new URL(e.request.url).origin === location.origin) {
+        if (r.status === 200 && new URL(e.request.url).origin === location.origin) {
           const copy = r.clone();
           caches.open(CACHE).then(c => c.put(e.request, copy));
         }

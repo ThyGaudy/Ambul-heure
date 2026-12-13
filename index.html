@@ -172,6 +172,11 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
 .bd.off{opacity:.45}.bd.off .bi{color:#5d6b85;background:none;border-color:#2a3550;box-shadow:none}.bd.off .bi svg{filter:none}.bd.off em{color:var(--mu)}
 @media(max-width:480px){.rd{font-size:28px}.mfig{height:180px}.trph summary{grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:8px;padding:12px}}
 .sup2{display:flex;flex-direction:column}.sup2 i{font-style:normal;white-space:nowrap}
+/* vidéo d'ouverture */
+#splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(#02122a,#000413);display:flex;align-items:center;justify-content:center;transition:opacity .45s ease;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+#splash video{width:100%;height:100%;object-fit:cover}
+.sph{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font:600 12.5px Inter,sans-serif;color:rgba(232,238,249,.55);letter-spacing:.02em}
 /* réglages */
 .hcfg summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}.hcfg summary::-webkit-details-marker{display:none}
 .hcfg summary span{font-size:13px;color:var(--mu)}
@@ -203,7 +208,21 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
  @page{size:A4 landscape;margin:12mm}}
 </style>
 </head>
-<body><div class="aur" aria-hidden="true"></div>
+<body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4" muted playsinline autoplay preload="auto"></video><span class="sph">Touchez pour passer</span></div>
+<script>
+/* vidéo d'ouverture : décide tout de suite si elle passe, pour éviter un flash */
+{const g=(k,d)=>{try{const v=localStorage.getItem("mh_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+ const mode=g("intro","jour"),last=g("introD",""),d=new Date(),today=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+ const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const sp=document.getElementById("splash"),v=document.getElementById("splv");
+ const off=()=>{if(!sp.isConnected)return;sp.classList.add("out");setTimeout(()=>sp.remove(),450)};
+ if(mode==="jamais"||rm||(mode==="jour"&&last===today)){sp.remove()}
+ else{try{localStorage.setItem("mh_introD",JSON.stringify(today))}catch(e){}
+  v.addEventListener("ended",off);v.addEventListener("error",off);sp.addEventListener("click",off);
+  sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "||e.key==="Escape")off()});
+  const p=v.play();if(p&&p.catch)p.catch(off);setTimeout(off,10000)}}
+</script>
+<div class="aur" aria-hidden="true"></div>
 <header class="top"><div class="bar"><span class="brand"><i></i>Ambul'heure</span><button class="tbtn" id="inst" hidden>Installer l'appli</button></div></header>
 <main id="app"></main>
 <div class="toast" id="toast" role="status"></div>
@@ -280,7 +299,7 @@ function render0(){const k=V.w||ymd(monday(new Date()));V.w=k;const m=D12(k),W=w
  <label>Durée de base de la semaine (h)<input type="number" min="0" max="60" step="0.5" value="${HC.base}" data-hc="base"></label><label>Heures sup à 25 % avant le passage à 50 % (h)<input type="number" min="0" max="30" step="0.5" value="${HC.b25}" data-hc="b25"></label>
  <label>Régulation des heures<select data-hcy><option value="1"${HC.cyc!==2?" selected":""}>Chaque semaine</option><option value="2"${HC.cyc===2?" selected":""}>Sur 2 semaines</option></select></label>
  <label>Un lundi qui ouvre un cycle de 15 jours<input type="date" value="${HC.anc||"2026-11-23"}" data-hanc></label>
- <label>Pause non prise (ni légale, ni autre)<select data-hnpz><option value="1"${HC.npz?" selected":""}>Ajouter du temps</option><option value="0"${HC.npz?"":" selected"}>Ne rien ajouter</option></select></label><label>Pause repas prise à l'extérieur (EXT)<select data-hrext><option value="0"${HC.rext?"":" selected"}>Déduite comme les autres pauses</option><option value="1"${HC.rext?" selected":""}>Non déduite (comptée en travail)</option></select></label><label>Pause repas qui compte aussi comme pause légale, à partir de (min)<input type="number" min="0" max="180" step="5" value="${HC.rlg==null?60:HC.rlg}" data-hc="rlg"></label><label>Temps ajouté pour une pause non prise (min)<input type="number" min="0" max="120" step="5" value="${HC.npm}" data-hc="npm"></label></div>
+ <label>Pause non prise (ni légale, ni autre)<select data-hnpz><option value="1"${HC.npz?" selected":""}>Ajouter du temps</option><option value="0"${HC.npz?"":" selected"}>Ne rien ajouter</option></select></label><label>Pause repas prise à l'extérieur (EXT)<select data-hrext><option value="0"${HC.rext?"":" selected"}>Déduite comme les autres pauses</option><option value="1"${HC.rext?" selected":""}>Non déduite (comptée en travail)</option></select></label><label>Vidéo d'ouverture<select data-hintro><option value="jour"${introM()==="jour"?" selected":""}>Une fois par jour</option><option value="toujours"${introM()==="toujours"?" selected":""}>À chaque ouverture</option><option value="jamais"${introM()==="jamais"?" selected":""}>Jamais</option></select></label><label>Pause repas qui compte aussi comme pause légale, à partir de (min)<input type="number" min="0" max="180" step="5" value="${HC.rlg==null?60:HC.rlg}" data-hc="rlg"></label><label>Temps ajouté pour une pause non prise (min)<input type="number" min="0" max="120" step="5" value="${HC.npm}" data-hc="npm"></label></div>
  <p class="how">Par défaut, chaque semaine : au-delà de 35 h, les 8 premières heures sup sont à 25 % et le reste à 50 %. Le repère de 15 jours (70 h) est affiché à titre indicatif. L'option « Sur 2 semaines » calcule les heures sup sur le cycle entier : la 1re semaine est provisoire, la 2e donne le résultat définitif.<br>Prime repas : chaque jour travaillé, sauf pause repas d'au moins 1 h prise à l'agence (ENT).<br>Pause non prise : un jour travaillé sans pause légale ni autre pause compte ${HC.npm} min de plus. Une pause repas courte ne compte pas, mais une pause repas d'au moins ${HC.rlg==null?60:HC.rlg} min couvre aussi la pause légale : dans ce cas, rien n'est ajouté.<br>Pause repas : elle est déduite du temps de travail, où qu'elle soit prise (ENT, DOM ou EXT), sauf si tu changes le réglage pour EXT.</p></details>
  <section class="panel glass"><h2>Sauvegarde</h2><p class="how">Tes heures restent sur ce téléphone, dans ce navigateur. Rien n'est envoyé sur internet. Pour changer de téléphone ou par sécurité, exporte un fichier de sauvegarde de temps en temps.</p>
  <div class="row"><button class="btn" data-hexp>Exporter mes heures</button><button class="btn" data-himp>Importer une sauvegarde</button><button class="btn dng" data-hclear>Vider cette semaine</button></div></section>
@@ -412,9 +431,11 @@ function trophyCheck(){const g=trophies(),seen=L.get("tro",null),ids=Object.keys
  const nw=ids.filter(i=>!seen.includes(i));if(nw.length){toast("Nouveau trophée : "+BD[nw[0]][1]+" !");L.set("tro",[...new Set([...seen,...ids])])}
  const t=$("#trph");if(t){const op=t.open;t.innerHTML=trophySum();t.open=op}}
 
+const introM=()=>L.get("intro","jour");
 /* ---------- saisie ---------- */
 function hInput(e){const el=e.target;
  if(el.matches("[data-hcy]")){HC.cyc=+el.value;L.set("hcfg",HC);rerender();return}
+ if(el.matches("[data-hintro]")){L.set("intro",el.value);if(el.value!=="jour")L.set("introD","");toast(el.value==="jamais"?"Vidéo d'ouverture désactivée":"Réglage enregistré");return}
  if(el.matches("[data-hrext]")){HC.rext=+el.value;L.set("hcfg",HC);rerender();return}
  if(el.matches("[data-hnpz]")){HC.npz=+el.value;L.set("hcfg",HC);rerender();return}
  if(el.matches("[data-hanc]")){if(el.value){HC.anc=ymd(monday(D12(el.value)));L.set("hcfg",HC);rerender()}return}

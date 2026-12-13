@@ -32,3 +32,4 @@ Les téléphones prennent la nouvelle version la prochaine fois qu'ils ouvrent l
 - `index.html` : toute l'appli
 - `manifest.webmanifest`, `icon-180.png`, `icon-192.png`, `icon-512.png` : le nom et l'icône quand on installe l'appli
 - `sw.js` : permet à l'appli de marcher sans réseau
+- `intro.mp4` : la vidéo d'ouverture (une fois par jour par défaut, réglable dans l'appli)
