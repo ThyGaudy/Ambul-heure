@@ -177,6 +177,37 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
 #splash.out{opacity:0;pointer-events:none}
 #splash video{width:100%;height:100%;object-fit:cover}
 .sph{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font:600 12.5px Inter,sans-serif;color:rgba(232,238,249,.55);letter-spacing:.02em}
+/* récap du mois */
+.mhd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}
+.mhd .lbl{display:block;text-transform:uppercase}
+.mtot{display:block;font:700 40px/1.1 "JetBrains Mono",monospace;color:var(--neo);text-shadow:0 0 22px rgba(0,229,255,.4);margin:4px 0 2px}
+.mhd small{color:var(--mu);font-size:13px}
+.mcal{border-radius:16px;padding:10px;background:rgba(255,255,255,.03);border:1px solid var(--gbd);margin-bottom:10px}
+.mwd,.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mwd span{text-align:center;font:600 11px "JetBrains Mono",monospace;color:var(--mu);padding-bottom:4px}
+.mcd{aspect-ratio:1/1;min-height:38px;border-radius:9px;border:1px solid rgba(110,200,255,.10);background:rgba(255,255,255,.03);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:4px 5px;color:var(--mu);font:inherit;cursor:pointer;position:relative}
+.mcd:disabled{cursor:default}.mcd.we{background:rgba(139,92,255,.05)}
+.mcd span{font:600 10.5px "JetBrains Mono",monospace;line-height:1}
+.mcd b{align-self:flex-end;font:700 11px "JetBrains Mono",monospace;line-height:1;color:var(--ink)}
+.mcd.l1,.mleg .l1{background:rgba(0,229,255,.16);border-color:rgba(0,229,255,.30)}
+.mcd.l2,.mleg .l2{background:rgba(0,229,255,.34);border-color:rgba(0,229,255,.55)}
+.mcd.l3,.mleg .l3{background:rgba(255,200,74,.30);border-color:rgba(255,200,74,.6)}
+.mcd.l4,.mleg .l4{background:rgba(255,90,95,.34);border-color:rgba(255,90,95,.7)}
+.mcd.l1 span,.mcd.l2 span,.mcd.l3 span,.mcd.l4 span{color:var(--ink)}
+.mcd.tdy{outline:2px solid var(--neo);outline-offset:1px}
+.mcd:not(:disabled):active{transform:scale(.94)}
+.mc0{display:block}
+.mleg{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:8px;font-size:11px;color:var(--mu)}
+.mleg i{width:12px;height:12px;border-radius:3px;border:1px solid}
+.mst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.ms{border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);display:flex;flex-direction:column;gap:3px}
+.ms small{font-size:12.5px;color:var(--mu);font-weight:600}
+.ms b{font:700 26px "JetBrains Mono",monospace;color:var(--c)}
+.ms>span{font-size:12.5px;color:var(--mu)}
+.ms .sup2 em{font-style:normal;margin-right:3px}
+.msb{display:flex;height:6px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.07);margin:4px 0 3px}
+.msb i{display:block;height:100%}
+@media(max-width:400px){.mtot{font-size:34px}.mcd{min-height:34px;padding:3px 4px;border-radius:7px}.mcd b{font-size:9.5px}.mcd span{font-size:9.5px}.mwd,.mgrid{gap:4px}.ms b{font-size:22px}}
 /* réglages */
 .hcfg summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}.hcfg summary::-webkit-details-marker{display:none}
 .hcfg summary span{font-size:13px;color:var(--mu)}
@@ -315,9 +346,22 @@ function hSum(c){const t=c.tot,cy=c.cy,two=cy.n===2;
  <div style="--c:#ff5a5f"><small>Heures sup à 50 %</small><b>${hm(c.h50)}</b><span>au-delà</span></div>
  <div style="--c:#00e5ff"><small>Total heures sup</small><b>${hm(c.hs)}</b><span>${two?(cy.fin?"définitif":"provisoire"):"semaine"}</span></div></div>
  <div class="hbar"><i style="width:${pc(c.norm,c)}%;background:#4ea8ff"></i><i style="width:${pc(c.h25,c)}%;background:#ffc84a"></i><i style="width:${pc(c.h50,c)}%;background:#ff5a5f"></i></div>`}
-function hMonth(mc,mo,y){return `<span class="lbl">// Mois de ${MOIS[mo]} ${y}</span>
- <div class="mok"><div style="--c:#00e5ff"><small>Heures effectives</small><b>${hm(mc.tte)}</b></div><div style="--c:#4ea8ff"><small>Jours travaillés</small><b>${mc.days}</b></div><div style="--c:#3dd598"><small>Primes repas</small><b>${mc.pr}</b></div><div style="--c:#00e5ff"><small>Heures sup</small><b>${hm(mc.h25+mc.h50)}</b><span class="sup2"><i>25 % ${hm(mc.h25)}</i><i>50 % ${hm(mc.h50)}</i></span></div></div>
- <p class="how">Heures sup du mois : celles des ${HC.cyc===2?"cycles de 2 semaines":"semaines"} qui se terminent en ${MOIS[mo]}.</p>`}
+const PRIME=9.69;
+function monthDays(y,mo){const r={};for(const k in H){const m=D12(k),c=weekCalc(k);c.ds.forEach((dc,i)=>{const d=addD(m,i);if(d.getFullYear()===y&&d.getMonth()===mo&&dc.amp)r[d.getDate()]={t:dc.tte,k}})}return r}
+function hMonth(mc,mo,y){const D=monthDays(y,mo),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7,td=new Date(),isM=td.getFullYear()===y&&td.getMonth()===mo;
+ const lvl=t=>!t?0:t<=8*60?1:t<=10*60?2:t<=11*60?3:4;
+ let cells="";for(let i=0;i<off;i++)cells+=`<i class="mc0"></i>`;
+ for(let d=1;d<=n;d++){const x=D[d],L=lvl(x&&x.t),we=(off+d-1)%7>=5;
+  cells+=`<button class="mcd l${L}${we?" we":""}${isM&&td.getDate()===d?" tdy":""}"${x?` data-hgo="${x.k}" title="${d} ${MOIS[mo]} : ${hm(x.t)}"`:" disabled"}><span>${d}</span>${x?`<b>${Math.floor(x.t/60)}h${x.t%60?String(x.t%60).padStart(2,"0"):""}</b>`:""}</button>`}
+ const hs=mc.h25+mc.h50,p25=hs?mc.h25*100/hs:0,moy=mc.days?Math.round(mc.tte/mc.days):0;
+ return `<div class="mhd"><div><span class="lbl">// ${MOIS[mo]} ${y}</span><b class="mtot">${hm(mc.tte)}</b><small>effectives sur ${mc.days} jour${mc.days>1?"s":""}${mc.days?` · moyenne ${hm(moy)} / jour`:""}</small></div></div>
+ <div class="mcal"><div class="mwd">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="mgrid">${cells}</div>
+ <div class="mleg"><span>Moins</span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>Plus de 11 h</span></div></div>
+ <div class="mst">
+  <div class="ms" style="--c:#00e5ff"><small>Heures sup</small><b>${hm(hs)}</b><div class="msb"><i style="width:${p25}%;background:#ffc84a"></i><i style="width:${hs?100-p25:0}%;background:#ff5a5f"></i></div><span class="sup2"><i><em style="color:#ffc84a">●</em> 25 % ${hm(mc.h25)}</i><i><em style="color:#ff5a5f">●</em> 50 % ${hm(mc.h50)}</i></span></div>
+  <div class="ms" style="--c:#3dd598"><small>Primes repas</small><b>${mc.pr}</b><span>≈ ${(mc.pr*PRIME).toFixed(2).replace(".",",")} €</span><span>à ${String(PRIME).replace(".",",")} € la prime</span></div>
+ </div>
+ <p class="how">Heures sup : celles des ${HC.cyc===2?"cycles de 2 semaines":"semaines"} qui se terminent en ${MOIS[mo]}. Touche un jour pour ouvrir sa semaine.</p>`}
 const pc=(v,c)=>{const mx=Math.max(c.cy.tte,HC.base*60*c.cy.n);return mx?(v*100/mx).toFixed(2):0};
 const ti=(i,f,v)=>`<input type="time" value="${v||""}" data-h="${i}|${f}">`;
 const lieu=(i,k,v)=>`<select data-h="${i}|${k}.2"><option value="">Lieu</option>${["ENT","DOM","EXT"].map(x=>`<option${v===x?" selected":""}>${x}</option>`).join("")}</select>`;
