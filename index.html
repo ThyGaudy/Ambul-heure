@@ -208,6 +208,9 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
 .msb{display:flex;height:6px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.07);margin:4px 0 3px}
 .msb i{display:block;height:100%}
 @media(max-width:400px){.mtot{font-size:34px}.mcd{min-height:34px;padding:3px 4px;border-radius:7px}.mcd b{font-size:9.5px}.mcd span{font-size:9.5px}.mwd,.mgrid{gap:4px}.ms b{font-size:22px}}
+.cks{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
+.ck.nsk{height:auto;min-height:50px;flex-wrap:wrap;color:var(--neo)}.ck.nsk input{accent-color:#00e5ff}
+.ck.nsk small{flex-basis:100%;margin-left:28px;margin-top:-4px;font-size:11.5px;color:var(--mu);font-weight:500}
 /* réglages */
 .hcfg summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}.hcfg summary::-webkit-details-marker{display:none}
 .hcfg summary span{font-size:13px;color:var(--mu)}
@@ -271,6 +274,9 @@ const V={w:null};
 
 /* ---------- données et calculs ---------- */
 let H=L.get("hrs",{}),HC=Object.assign({base:35,b25:8,cyc:1,anc:"2026-11-23",npz:1,npm:30,rext:0},L.get("hcfg",{}));if(!HC.v4){HC.rext=0;HC.v4=1;L.set("hcfg",HC)}
+if(!HC.v5){const on=HC.npz!==0,lim=HC.rlg==null?60:+HC.rlg,sp=(a,b)=>{const t=x=>{const[h,m]=x.split(":").map(Number);return h*60+m};let d=t(b)-t(a);return d<0?d+1440:d};
+ if(on)for(const k in H)(H[k].d||[]).forEach(o=>{if(!(o.s&&o.e))return;const has=q=>o[q]&&o[q][0]&&o[q][1];if(!has("l")&&!has("a")&&!(has("r")&&sp(o.r[0],o.r[1])>=lim))o.ns=1});
+ HC.v5=1;L.set("hcfg",HC);L.set("hrs",H)}
 const DAYS7=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
 const PT=[["l","Pause légale","20 min minimum"],["r","Pause repas","30 min minimum"],["a","Autre pause","20 min minimum, fixée par l'employeur"]];
 const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -290,9 +296,9 @@ function dayCalc(o,i){const amp=o.s&&o.e?span(o.s,o.e):0;let pz=0,rx=0;const w=[
  PT.forEach(([k,n])=>{const p=o[k];if(p&&p[0]&&p[1]){const d=span(p[0],p[1]);if(k==="r"&&p[2]==="EXT"&&HC.rext)rx=d;else pz+=d;if(k==="r"&&d<30)w.push(n+" de moins de 30 min");else if(k!=="r"&&d<20)w.push(n+" de moins de 20 min")}});
  const lim=(i===6||o.f)?120:90;if(pz>lim)w.push(`Pauses au-delà de ${lim===90?"1h30":"2h00"} sur la journée`);
  const pr=!!amp&&!(o.r&&o.r[0]&&o.r[1]&&span(o.r[0],o.r[1])>=60&&o.r[2]==="ENT");
- const has=k=>o[k]&&o[k][0]&&o[k][1],rlg=has("r")&&span(o.r[0],o.r[1])>=(HC.rlg==null?60:+HC.rlg),bo=amp&&HC.npz&&!has("l")&&!has("a")&&!rlg?(+HC.npm||0):0;
+ const ns=!!(o.ns&&amp),bo=ns?(+HC.npm||0):0;if(ns)w.length=0;
  const ampR=amp?amp+bo:0,fe=bo?addT(o.e,bo):(o.e||"");if(ampR>720)w.push(`Amplitude retenue de ${hm(ampR)}, au-delà de 12h : IDAJ possible (${hm(ampR-720)})`);
- return {amp:ampR,ar:amp,er:o.e||"",pz,bo,rx,fe,tte:ampR?ampR-pz:0,w,pr}}
+ return {amp:ampR,ar:amp,er:o.e||"",pz,bo,rx,fe,ns,tte:!ampR?0:ns?amp:ampR-pz,w,pr}}
 function weekRaw(k){const W=H[k]||{d:[{},{},{},{},{},{},{}]};const ds=W.d.map(dayCalc);const tot=ds.reduce((a,x)=>({amp:a.amp+x.amp,pz:a.pz+x.pz,bo:a.bo+x.bo,tte:a.tte+x.tte}),{amp:0,pz:0,bo:0,tte:0});return {ds,tot,nd:ds.filter(x=>x.amp).length,pr:ds.filter(x=>x.pr).length}}
 function cyc2(k){const a=monday(D12(HC.anc||"2026-11-23")),m=D12(k);const d=Math.round((m-a)/(7*864e5)),idx=((d%2)+2)%2,st=addD(m,-7*idx);return {pos:idx+1,st,keys:[ymd(st),ymd(addD(st,7))]}}
 function cycleOf(k){if(HC.cyc!==2)return {keys:[k],pos:1,n:1};const c=cyc2(k);return {keys:c.keys,pos:c.pos,n:2}}
@@ -325,13 +331,13 @@ function render0(){const k=V.w||ymd(monday(new Date()));V.w=k;const m=D12(k),W=w
  <div class="mfoot"><div class="leg"><span><i style="background:#3dd598"></i>pas de sup</span><span><i style="background:#ffc84a"></i>sup 25 %</span><span><i style="background:#ff5a5f"></i>sup 50 %</span></div><span>Touche une semaine pour l'ouvrir</span></div></section>
  <details class="trph glass" id="trph">${trophySum()}</details>
  <h2 class="sec-t">Réglages et sauvegarde</h2>
- <details class="panel glass hcfg"><summary><b>Réglages du calcul</b><span>${HC.cyc===2?`Cycle de 2 semaines · sup au-delà de ${HC.base*2} h · ${HC.b25} premières à 25 %`:`Heures sup au-delà de ${HC.base} h · ${HC.b25} premières à 25 %`}${HC.npz?` · pause non prise +${HC.npm} min`:""}${HC.rext?" · repas EXT non déduit":""}</span></summary>
+ <details class="panel glass hcfg"><summary><b>Réglages du calcul</b><span>${HC.cyc===2?`Cycle de 2 semaines · sup au-delà de ${HC.base*2} h · ${HC.b25} premières à 25 %`:`Heures sup au-delà de ${HC.base} h · ${HC.b25} premières à 25 %`}${HC.rext?" · repas EXT non déduit":""}</span></summary>
  <div class="cfgr"><label>Nom (pour l'impression)<input type="text" value="${esc(HC.nom||"")}" data-hcs="nom" autocomplete="family-name"></label><label>Prénom<input type="text" value="${esc(HC.prenom||"")}" data-hcs="prenom" autocomplete="given-name"></label>
  <label>Durée de base de la semaine (h)<input type="number" min="0" max="60" step="0.5" value="${HC.base}" data-hc="base"></label><label>Heures sup à 25 % avant le passage à 50 % (h)<input type="number" min="0" max="30" step="0.5" value="${HC.b25}" data-hc="b25"></label>
  <label>Régulation des heures<select data-hcy><option value="1"${HC.cyc!==2?" selected":""}>Chaque semaine</option><option value="2"${HC.cyc===2?" selected":""}>Sur 2 semaines</option></select></label>
  <label>Un lundi qui ouvre un cycle de 15 jours<input type="date" value="${HC.anc||"2026-11-23"}" data-hanc></label>
- <label>Pause non prise (ni légale, ni autre)<select data-hnpz><option value="1"${HC.npz?" selected":""}>Ajouter du temps</option><option value="0"${HC.npz?"":" selected"}>Ne rien ajouter</option></select></label><label>Pause repas prise à l'extérieur (EXT)<select data-hrext><option value="0"${HC.rext?"":" selected"}>Déduite comme les autres pauses</option><option value="1"${HC.rext?" selected":""}>Non déduite (comptée en travail)</option></select></label><label>Vidéo d'ouverture<select data-hintro><option value="jour"${introM()==="jour"?" selected":""}>Une fois par jour</option><option value="toujours"${introM()==="toujours"?" selected":""}>À chaque ouverture</option><option value="jamais"${introM()==="jamais"?" selected":""}>Jamais</option></select></label><label>Pause repas qui compte aussi comme pause légale, à partir de (min)<input type="number" min="0" max="180" step="5" value="${HC.rlg==null?60:HC.rlg}" data-hc="rlg"></label><label>Temps ajouté pour une pause non prise (min)<input type="number" min="0" max="120" step="5" value="${HC.npm}" data-hc="npm"></label></div>
- <p class="how">Par défaut, chaque semaine : au-delà de 35 h, les 8 premières heures sup sont à 25 % et le reste à 50 %. Le repère de 15 jours (70 h) est affiché à titre indicatif. L'option « Sur 2 semaines » calcule les heures sup sur le cycle entier : la 1re semaine est provisoire, la 2e donne le résultat définitif.<br>Prime repas : chaque jour travaillé, sauf pause repas d'au moins 1 h prise à l'agence (ENT).<br>Pause non prise : un jour travaillé sans pause légale ni autre pause compte ${HC.npm} min de plus. Une pause repas courte ne compte pas, mais une pause repas d'au moins ${HC.rlg==null?60:HC.rlg} min couvre aussi la pause légale : dans ce cas, rien n'est ajouté.<br>Pause repas : elle est déduite du temps de travail, où qu'elle soit prise (ENT, DOM ou EXT), sauf si tu changes le réglage pour EXT.</p></details>
+ <label>Pause repas prise à l'extérieur (EXT)<select data-hrext><option value="0"${HC.rext?"":" selected"}>Déduite comme les autres pauses</option><option value="1"${HC.rext?" selected":""}>Non déduite (comptée en travail)</option></select></label><label>Vidéo d'ouverture<select data-hintro><option value="jour"${introM()==="jour"?" selected":""}>Une fois par jour</option><option value="toujours"${introM()==="toujours"?" selected":""}>À chaque ouverture</option><option value="jamais"${introM()==="jamais"?" selected":""}>Jamais</option></select></label><label>Temps ajouté pour une journée sans pause (min)<input type="number" min="0" max="120" step="5" value="${HC.npm}" data-hc="npm"></label></div>
+ <p class="how">Par défaut, chaque semaine : au-delà de 35 h, les 8 premières heures sup sont à 25 % et le reste à 50 %. Le repère de 15 jours (70 h) est affiché à titre indicatif. L'option « Sur 2 semaines » calcule les heures sup sur le cycle entier : la 1re semaine est provisoire, la 2e donne le résultat définitif.<br>Prime repas : chaque jour travaillé, sauf pause repas d'au moins 1 h prise à l'agence (ENT).<br>Journée sans pause : coche la case du jour. L'appli ajoute ${HC.npm} min en fin de service et tu notes toi-même ta pause de contrôle, aux heures que tu veux. Le temps effectif reste égal à ta vraie amplitude. Les autres jours, les pauses saisies sont déduites.<br>Pause repas : elle est déduite du temps de travail, où qu'elle soit prise (ENT, DOM ou EXT), sauf si tu changes le réglage pour EXT.</p></details>
  <section class="panel glass"><h2>Sauvegarde</h2><p class="how">Tes heures restent sur ce téléphone, dans ce navigateur. Rien n'est envoyé sur internet. Pour changer de téléphone ou par sécurité, exporte un fichier de sauvegarde de temps en temps.</p>
  <div class="row"><button class="btn" data-hexp>Exporter mes heures</button><button class="btn" data-himp>Importer une sauvegarde</button><button class="btn dng" data-hclear>Vider cette semaine</button></div></section>
 
@@ -367,7 +373,7 @@ const ti=(i,f,v)=>`<input type="time" value="${v||""}" data-h="${i}|${f}">`;
 const lieu=(i,k,v)=>`<select data-h="${i}|${k}.2"><option value="">Lieu</option>${["ENT","DOM","EXT"].map(x=>`<option${v===x?" selected":""}>${x}</option>`).join("")}</select>`;
 function hDay(o,i,dc,m,today){const d=addD(m,i);
  return `<details class="hday glass${o.f?" fer":""}${ymd(d)===today?" today":""}" id="hd${i}"><summary><span class="dn"><b>${DAYS7[i]}</b><small>${frD(d)}${o.f?" · férié":""}${ymd(d)===today?" · aujourd'hui":""}</small></span><span class="dt" id="hdt${i}">${dc.amp?hm(dc.tte):"—"}</span>${chev}</summary>
- <div class="hb"><div class="hrow main"><label>Prise de service${ti(i,"s",o.s)}</label><label><span>Fin de service <span class="fer2" id="hfe${i}">${feTxt(dc)}</span></span>${ti(i,"e",dc.bo?dc.fe:o.e).replace("<input ",dc.bo?'<input class="ret" ':"<input ")}</label><button class="hx" data-hx="${i}|s" aria-label="Effacer cette ligne" title="Effacer">${X}</button><label class="ck"><input type="checkbox" data-h="${i}|f"${o.f?" checked":""}> Jour férié</label></div>
+ <div class="hb"><div class="hrow main"><label>Prise de service${ti(i,"s",o.s)}</label><label><span>Fin de service <span class="fer2" id="hfe${i}">${feTxt(dc)}</span></span>${ti(i,"e",dc.bo?dc.fe:o.e).replace("<input ",dc.bo?'<input class="ret" ':"<input ")}</label><button class="hx" data-hx="${i}|s" aria-label="Effacer cette ligne" title="Effacer">${X}</button><div class="cks"><label class="ck"><input type="checkbox" data-h="${i}|f"${o.f?" checked":""}> Jour férié</label><label class="ck nsk"><input type="checkbox" data-h="${i}|ns"${o.ns?" checked":""}> Journée sans pause<small>+${HC.npm} min en fin de service · note ta pause de contrôle</small></label></div></div>
  ${PT.map(([k,n,h])=>{const p=o[k]||[];return `<div class="hrow pz" style="--pc:${({l:"#00e5ff",r:"#3dd598",a:"#b07bff"})[k]}"><span class="pl"><b>${n}</b><small>${h}</small></span><label>Début${ti(i,k+".0",p[0])}</label><label>Fin${ti(i,k+".1",p[1])}</label><label>Lieu${lieu(i,k,p[2])}</label><button class="hx" data-hx="${i}|${k}" aria-label="Effacer cette pause" title="Effacer">${X}</button></div>`}).join("")}
  <div class="hres" id="hr${i}">${hRes(dc)}</div></div></details>`}
 const feTxt=dc=>dc.bo&&dc.fe?`+${dc.bo} min · réelle ${dc.er.replace(":","h")}`:"";
@@ -375,7 +381,7 @@ const feTxt=dc=>dc.bo&&dc.fe?`+${dc.bo} min · réelle ${dc.er.replace(":","h")}
 function feSync(i,dc){const el=document.querySelector(`[data-h="${i}|e"]`);if(!el||document.activeElement===el)return;el.value=dc.bo?dc.fe:dc.er;el.classList.toggle("ret",!!dc.bo)}
 document.addEventListener("focusin",e=>{const el=e.target;if(el.matches&&el.matches('[data-h$="|e"]')){const o=wk(V.w).d[+el.dataset.h.split("|")[0]];el.value=o.e||"";el.classList.remove("ret")}});
 document.addEventListener("focusout",e=>{const el=e.target;if(el.matches&&el.matches('[data-h$="|e"]')){const i=+el.dataset.h.split("|")[0];setTimeout(()=>feSync(i,dayCalc(wk(V.w).d[i],i)),0)}});
-function hRes(dc){return `<span>Amplitude${dc.bo?" retenue":""} <b>${hm(dc.amp)}</b></span><span>Pauses <b>${hm(dc.pz)}</b></span>${dc.rx?`<span class="prk">Repas à l'extérieur non déduit (${dc.rx} min)</span>`:""}${dc.bo?`<span class="prk">Pas de pause : +${dc.bo} min · fin retenue ${dc.fe.replace(":","h")}</span>`:""}<span>Effectif <b>${hm(dc.tte)}</b></span>${dc.amp?`<span class="${dc.pr?"prk":""}">${dc.pr?"Prime repas ✓":"Pas de prime repas (1 h à l'agence)"}</span>`:""}${dc.w.map(w=>`<em>${w}</em>`).join("")}`}
+function hRes(dc){return `<span>Amplitude${dc.bo?" retenue":""} <b>${hm(dc.amp)}</b></span><span>Pauses <b>${hm(dc.pz)}</b></span>${dc.rx?`<span class="prk">Repas à l'extérieur non déduit (${dc.rx} min)</span>`:""}${dc.bo?`<span class="prk">Journée sans pause : +${dc.bo} min · fin retenue ${dc.fe.replace(":","h")}</span>`:""}<span>Effectif <b>${hm(dc.tte)}</b></span>${dc.amp?`<span class="${dc.pr?"prk":""}">${dc.pr?"Prime repas ✓":"Pas de prime repas (1 h à l'agence)"}</span>`:""}${dc.w.map(w=>`<em>${w}</em>`).join("")}`}
 function hSheet(k,c){const W=wk(k),m=D12(k),T=x=>(x||"").replace(":","h");const P=(p)=>p&&p[0]?`${T(p[0])}<br>${T(p[1])}<small>${p[2]||""}</small>`:"";
  return `<table><colgroup><col style="width:10.5%"><col style="width:10.5%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11.5%"><col style="width:11%"><col style="width:12.5%"></colgroup>
  <thead><tr class="grp"><th></th><th colspan="2" class="g">Service</th><th colspan="3" class="g">Pauses</th><th colspan="3" class="g">Total</th></tr>
@@ -481,12 +487,12 @@ function hInput(e){const el=e.target;
  if(el.matches("[data-hcy]")){HC.cyc=+el.value;L.set("hcfg",HC);rerender();return}
  if(el.matches("[data-hintro]")){L.set("intro",el.value);if(el.value!=="jour")L.set("introD","");toast(el.value==="jamais"?"Vidéo d'ouverture désactivée":"Réglage enregistré");return}
  if(el.matches("[data-hrext]")){HC.rext=+el.value;L.set("hcfg",HC);rerender();return}
- if(el.matches("[data-hnpz]")){HC.npz=+el.value;L.set("hcfg",HC);rerender();return}
  if(el.matches("[data-hanc]")){if(el.value){HC.anc=ymd(monday(D12(el.value)));L.set("hcfg",HC);rerender()}return}
  if(el.dataset.hcs){HC[el.dataset.hcs]=el.value.trim();L.set("hcfg",HC);return}
  if(el.dataset.hc){const v=parseFloat(el.value);if(!isNaN(v)){HC[el.dataset.hc]=v;L.set("hcfg",HC);hRefresh()}return}
  if(!el.dataset.h)return;const[i,f]=el.dataset.h.split("|"),o=wk(V.w).d[+i];
  if(f==="f"){o.f=el.checked;if(!o.f)delete o.f;document.getElementById("hd"+i).classList.toggle("fer",el.checked)}
+ else if(f==="ns"){if(el.checked)o.ns=1;else delete o.ns;saveH();rerender();return}
  else if(f.includes(".")){const[k,j]=f.split(".");o[k]=o[k]||["","",""];o[k][+j]=el.value;if(!o[k][0]&&!o[k][1]&&!o[k][2])delete o[k]}
  else{if(el.value)o[f]=el.value;else delete o[f]}
  saveH();hRefresh()}
