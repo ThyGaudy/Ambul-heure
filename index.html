@@ -242,7 +242,7 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
  @page{size:A4 landscape;margin:12mm}}
 </style>
 </head>
-<body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4" muted playsinline autoplay preload="auto"></video><span class="sph">Touchez pour passer</span></div>
+<body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=2" muted playsinline autoplay preload="auto"></video><span class="sph">Touchez pour passer</span></div>
 <script>
 /* vidéo d'ouverture : décide tout de suite si elle passe, pour éviter un flash */
 {const g=(k,d)=>{try{const v=localStorage.getItem("mh_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
