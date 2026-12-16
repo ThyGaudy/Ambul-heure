@@ -211,6 +211,7 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
 .cks{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
 .ck.nsk{height:auto;min-height:50px;flex-wrap:wrap;color:var(--neo)}.ck.nsk input{accent-color:#00e5ff}
 .ck.nsk small{flex-basis:100%;margin-left:28px;margin-top:-4px;font-size:11.5px;color:var(--mu);font-weight:500}
+.ms.dimf{grid-column:1/-1}
 /* réglages */
 .hcfg summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}.hcfg summary::-webkit-details-marker{display:none}
 .hcfg summary span{font-size:13px;color:var(--mu)}
@@ -308,11 +309,11 @@ function weekCalc(k){const c=weekRaw(k),cy=cycleOf(k);const tte=cy.keys.reduce((
  const base=HC.base*60*cy.n,b25=HC.b25*60,over=Math.max(0,tte-base);
  Object.assign(cy,{tte,norm:Math.min(tte,base),h25:Math.min(over,b25),h50:Math.max(0,over-b25),fin:cy.pos===cy.n,start:D12(cy.keys[0]),end:addD(D12(cy.keys[cy.n-1]),6)});cy.hs=cy.h25+cy.h50;
  return Object.assign(c,{cy,norm:cy.norm,h25:cy.h25,h50:cy.h50,hs:cy.hs})}
-function monthCalc(y,mo){let tte=0,days=0,pr=0,h25=0,h50=0;
+function monthCalc(y,mo){let tte=0,days=0,pr=0,h25=0,h50=0,df=0;
  for(const k in H){const m=D12(k),c=weekCalc(k);
-  c.ds.forEach((dc,i)=>{const d=addD(m,i);if(d.getFullYear()===y&&d.getMonth()===mo&&dc.amp){tte+=dc.tte;days++;if(dc.pr)pr++}});
+  c.ds.forEach((dc,i)=>{const d=addD(m,i);if(d.getFullYear()===y&&d.getMonth()===mo&&dc.amp){tte+=dc.tte;days++;if(dc.pr)pr++;const o=(H[k].d||[])[i]||{};if(i===6||o.f)df++}});
   if(c.cy.fin&&c.cy.end.getFullYear()===y&&c.cy.end.getMonth()===mo){h25+=c.h25;h50+=c.h50}}
- return {tte,days,pr,h25,h50}}
+ return {tte,days,pr,h25,h50,df}}
 function saveH(){for(const k in H){if(!H[k].d.some(o=>Object.keys(o).length))delete H[k]}L.set("hrs",H)}
 
 /* ---------- affichage ---------- */
@@ -367,6 +368,7 @@ function hMonth(mc,mo,y){const D=monthDays(y,mo),n=new Date(y,mo+1,0).getDate(),
  <div class="mst">
   <div class="ms" style="--c:#00e5ff"><small>Heures sup</small><b>${hm(hs)}</b><div class="msb"><i style="width:${p25}%;background:#ffc84a"></i><i style="width:${hs?100-p25:0}%;background:#ff5a5f"></i></div><span class="sup2"><i><em style="color:#ffc84a">●</em> 25 % ${hm(mc.h25)}</i><i><em style="color:#ff5a5f">●</em> 50 % ${hm(mc.h50)}</i></span></div>
   <div class="ms" style="--c:#3dd598"><small>Primes repas</small><b>${mc.pr}</b><span>≈ ${(mc.pr*PRIME).toFixed(2).replace(".",",")} €</span><span>à ${String(PRIME).replace(".",",")} € la prime</span></div>
+  <div class="ms dimf" style="--c:#ff8a3d"><small>Dimanches et jours fériés</small><b>${mc.df}</b><span>≈ ${(mc.df*23.9).toFixed(2).replace(".",",")} €</span><span>à 23,90 € par jour, sans cumul dimanche et férié</span></div>
  </div>
  <p class="how">Heures sup : celles des ${HC.cyc===2?"cycles de 2 semaines":"semaines"} qui se terminent en ${MOIS[mo]}. Touche un jour pour ouvrir sa semaine.</p>`}
 const pc=(v,c)=>{const mx=Math.max(c.cy.tte,HC.base*60*c.cy.n);return mx?(v*100/mx).toFixed(2):0};
