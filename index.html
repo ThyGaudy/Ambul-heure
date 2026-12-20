@@ -234,7 +234,7 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
 .pld.sQ{background:repeating-linear-gradient(135deg,rgba(176,123,255,.16) 0 5px,rgba(176,123,255,.04) 5px 10px)}
 .pld.out{opacity:.35}
 .pld.tdy{outline:2px solid var(--neo);outline-offset:1px}
-.pld.ov::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#fff}
+
 .plleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--mu)}.plleg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
 .chip2{height:44px;padding:0 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c,#b07bff) 45%,transparent);background:rgba(255,255,255,.04);color:var(--ink);font:600 14.5px Inter,sans-serif;cursor:pointer}
 .chip2.on{background:color-mix(in srgb,var(--c,#b07bff) 30%,transparent);border-color:var(--c,#b07bff)}
@@ -548,7 +548,7 @@ function planRender(){planClean();const now=new Date();if(!V.pm)V.pm=[now.getFul
  <section class="plcal glass"><div class="plhd"><span></span>${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="plgr">${grid}</div>
  <div class="plleg">${["T","G","R","C","Q"].map(k=>`<span><i style="--c:${ST[k][1]}"></i>${ST[k][0]}</span>`).join("")}</div></section>
  ${uniq.map(wm=>{const c=PL.tw[ymd(wm)];return `<section class="panel glass pltw"><h2>Semaine du ${frD(wm).slice(0,5)} : mon jour de repos</h2><p class="how">À choisir avec ton binôme : l'un prend le mardi, l'autre le mercredi.</p><div class="row"><button class="chip2${c==="mar"?" on":""}" data-tw="${ymd(wm)}|mar">Mardi ${frD(addD(wm,1)).slice(0,5)}</button><button class="chip2${c==="mer"?" on":""}" data-tw="${ymd(wm)}|mer">Mercredi ${frD(addD(wm,2)).slice(0,5)}</button></div></section>`}).join("")}
- <p class="how plnote">Touche un jour pour le changer (échange, congé…). Les jours modifiés ont un petit point.</p>
+ <p class="how plnote">Touche un jour pour le changer (échange, congé…).</p>
  <details class="panel glass hcfg"><summary><b>Réglages du planning</b><span>Cycle calé sur le samedi de permanence du ${frD(D12(PL.anc)).slice(0,5)}</span></summary><div class="plin" style="margin-top:12px"><input type="date" id="planc" value="${PL.anc}"><button class="btn" data-panc>Changer la date</button></div><p class="how" style="margin-top:8px">Indique n'importe lequel de tes samedis de permanence : le cycle de 4 semaines se recale dessus.</p></details>
  <div class="plsheet" id="plsheet" hidden></div>`}
 function planSheet(k){const el=$("#plsheet"),d=D12(k),pd=planDay(d);
