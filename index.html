@@ -601,7 +601,7 @@ document.addEventListener("click",e=>{const t=e.target;
   if(t.closest("[data-panc]")){const v=$("#planc").value;if(!v){toast("Choisis une date");return}const d=D12(v);if(d.getDay()!==6){toast("Choisis un samedi de permanence");return}PL.anc=v;savePL();render();toast("Planning calé sur le "+frD(d).slice(0,5));return}
   const tw=t.closest("[data-tw]");if(tw){const[k,c]=tw.dataset.tw.split("|");PL.tw[k]=PL.tw[k]===c?undefined:c;if(!PL.tw[k])delete PL.tw[k];savePL();render();return}
   const pd=t.closest("[data-pd]");if(pd){planSheet(pd.dataset.pd);return}
-  const ps=t.closest("[data-pset]");if(ps){const[k,x]=ps.dataset.pset.split("|");if(x)PL.ov[k]=x;else delete PL.ov[k];savePL();render();return}
+  const ps=t.closest("[data-pset]");if(ps){const[k,x]=ps.dataset.pset.split("|");delete PL.ov[k];if(x&&x!==planDay(D12(k)).s)PL.ov[k]=x;savePL();render();return}
   if(t.closest("[data-pclose]")||t.id==="plsheet"){$("#plsheet").hidden=true;return}
   return}
  const w=t.closest("[data-hw]");if(w){V.w=ymd(addD(D12(V.w),7*+w.dataset.hw));render();return}
