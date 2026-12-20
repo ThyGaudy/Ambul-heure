@@ -526,17 +526,18 @@ const introM=()=>L.get("intro","jour");
 let PL=Object.assign({anc:"",ov:{},tw:{}},L.get("plan",{}));
 const savePL=()=>L.set("plan",PL);
 const ST={T:["Travail","#4ea8ff"],R:["Repos","#5d6b85"],G:["Garde","#ff8a3d"],C:["Congé","#3dd598"],Q:["Mar ou mer ?","#b07bff"]};
-function cyc(d){if(!PL.anc)return null;const a=monday(D12(PL.anc)),m=monday(d);return ((Math.round((m-a)/(7*864e5))%4)+4)%4}
+function cyc(d){if(!PL.anc)return null;const a=monday(D12(PL.anc)),m=monday(d);if(m<a)return 9;return ((Math.round((m-a)/(7*864e5))%4)+4)%4}
 function planDay(d){const k=ymd(d);if(PL.ov[k])return {s:PL.ov[k],ov:1};const w=cyc(d);if(w==null)return {s:""};const i=(d.getDay()+6)%7;
  if(w===0)return {s:[ "R","T","T","R","T","G","G"][i]};
  if(w===1){if(i===1||i===2){const c=PL.tw[ymd(monday(d))];if(!c)return {s:"Q"};return {s:(c==="mar")===(i===1)?"R":"T"}}return {s:i>=5?"R":"T"}}
  return {s:i>=5?"R":"T"}}
 function nextGarde(){if(!PL.anc)return null;let d=D12(ymd(new Date()));for(let n=0;n<70;n++){if(planDay(d).s==="G")return d;d=addD(d,1)}return null}
-function planRender(){const now=new Date();if(!V.pm)V.pm=[now.getFullYear(),now.getMonth()];const [y,mo]=V.pm;
- if(!PL.anc){app.innerHTML=`<section class="hud plset"><span class="lbl">// Planning</span><h2>Ton planning de permanences</h2><p class="how">Indique la date de ton <b>prochain samedi de permanence</b>. L'appli calcule ensuite tout ton cycle de 4 semaines : repos le lundi et le jeudi de ta semaine de garde, mardi ou mercredi à choisir avec ton binôme la semaine suivante, puis deux semaines du lundi au vendredi.</p><div class="plin"><input type="date" id="planc" value=""><button class="btn pri" data-panc>Valider</button></div></section>`;return}
+function planClean(){let ch=0;for(const k of Object.keys(PL.ov)){const x=PL.ov[k];delete PL.ov[k];if(x!==planDay(D12(k)).s)PL.ov[k]=x;else ch=1}if(ch)savePL()}
+function planRender(){planClean();const now=new Date();if(!V.pm)V.pm=[now.getFullYear(),now.getMonth()];const [y,mo]=V.pm;
+ if(!PL.anc){app.innerHTML=`<section class="hud plset"><span class="lbl">// Planning</span><h2>Ton planning de permanences</h2><p class="how">Indique la date de ton <b>prochain samedi de permanence</b>. L'appli calcule ensuite tout ton cycle de 4 semaines : repos le lundi et le jeudi de ta semaine de garde, mardi ou mercredi à choisir avec ton binôme la semaine suivante, puis deux semaines du lundi au vendredi. Avant ta première permanence, l'appli compte des semaines classiques : travail du lundi au vendredi, repos le week-end.</p><div class="plin"><input type="date" id="planc" value=""><button class="btn pri" data-panc>Valider</button></div></section>`;return}
  const first=new Date(y,mo,1),off=(first.getDay()+6)%7,start=addD(first,-off),n=new Date(y,mo+1,0).getDate(),rows=Math.ceil((off+n)/7),today=ymd(now);
  let grid="",cnt={T:0,R:0,G:0,C:0,Q:0},s2=[];
- for(let r=0;r<rows;r++){const wm=addD(start,7*r),w=cyc(wm);grid+=`<span class="plw${w===0?" g":""}">S${w+1}</span>`;
+ for(let r=0;r<rows;r++){const wm=addD(start,7*r),w=cyc(wm);grid+=`<span class="plw${w===0?" g":""}">${w===9?"–":"S"+(w+1)}</span>`;
   if(w===1){const tu=addD(wm,1),we=addD(wm,2);if(tu.getMonth()===mo||we.getMonth()===mo)s2.push(wm)}
   for(let i=0;i<7;i++){const d=addD(wm,i),inM=d.getMonth()===mo,pd=planDay(d),k=ymd(d);if(inM&&pd.s)cnt[pd.s]++;
    grid+=`<button class="pld s${pd.s}${inM?"":" out"}${k===today?" tdy":""}${pd.ov?" ov":""}" data-pd="${k}" style="--c:${(ST[pd.s]||ST.R)[1]}"><span>${d.getDate()}</span>${pd.s==="G"?svgI("siren"):pd.s==="Q"?"<em>?</em>":""}</button>`}}
