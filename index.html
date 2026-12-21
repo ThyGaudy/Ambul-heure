@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Ambul'heure">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#040814;--ink:#e8eef9;--mu:#9aabca;--ok:#3ddc97;--ko:#ff7373;--neo:#00e5ff;--vio:#8b5cff;--mag:#ff2bd6;
  --gbg:rgba(10,18,38,.62);--gbd:rgba(110,200,255,.16);--gsp:rgba(160,230,255,.12);
@@ -275,6 +275,69 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
  #hprint .pk2{display:flex;flex-wrap:wrap;gap:6px 24px;margin:10px 0;font-size:12px}
  #hprint .sg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}#hprint .sg div{border:1px solid #333;height:70px;padding:6px;font-size:11px}
  @page{size:A4 landscape;margin:12mm}}
+
+/* ===== thème 2027 ===== */
+:root{--bg:#06101f;--ink:#e8f0ff;--mu:#8ea6cc;--neo:#4aa8ff;--gbg:rgba(16,34,66,.8);--gbd:rgba(110,160,255,.16);--gsp:rgba(160,200,255,.05);--card:linear-gradient(180deg,rgba(20,40,76,.88),rgba(12,26,52,.88))}
+body{background:radial-gradient(130% 55% at 50% 0%,#0e2446 0%,#06101f 62%) fixed #06101f;font-family:Inter,system-ui,sans-serif}
+.aur,body::before{display:none}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.glass,.hud{background:var(--card);border:1px solid var(--gbd);box-shadow:0 10px 30px -18px rgba(0,0,0,.7);backdrop-filter:none;-webkit-backdrop-filter:none}
+.hud::after{display:none}
+.num,.hbig b,.hk b,.mok b,.dt,.wt span{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.lbl{font:600 12.5px Inter;letter-spacing:.01em;text-transform:none;color:var(--mu)}
+.sec-t{font:700 16px Inter;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin:20px 2px 10px}.sec-t::before{content:none}.sec-t::after{background:linear-gradient(90deg,var(--gbd),transparent)}
+.pgt{font:700 24px Inter;margin:4px 2px 14px}
+.btn{border-radius:12px;background:rgba(20,40,76,.7);border-color:var(--gbd)}
+.btn.pri{background:linear-gradient(180deg,#3aa0ff,#1f7be8);clip-path:none;border-radius:12px;color:#fff;box-shadow:0 8px 20px -10px rgba(47,140,255,.9)}
+.panel{border-radius:18px}.panel h2{font:700 17px Inter}
+.top{background:rgba(6,16,31,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.top::after{background:var(--gbd);opacity:1}
+.bar{padding:12px 16px}
+.brand{gap:12px;font:inherit}.brand .sol{width:40px;height:40px;flex:none}.brand>span{display:flex;flex-direction:column;line-height:1.15}.brand b{font:700 20px Inter;letter-spacing:-.02em}.brand small{font-size:12.5px;color:var(--mu)}
+.tr{display:flex;gap:8px;align-items:center}
+.gear{width:42px;height:42px;border-radius:13px;border:1px solid var(--gbd);background:rgba(20,40,76,.7);display:grid;place-items:center;color:#b9cdf0}
+.gear svg,.bnav svg,.tri .ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(5,12,25,.96);border-top:1px solid var(--gbd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:0 0 env(safe-area-inset-bottom)}
+.bnav>div{max-width:820px;margin:0 auto;display:flex}
+.bnav button{flex:1;position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 9px;font-size:11.5px;font-weight:600;color:#7d92b6}
+.bnav button.on{color:#4aa8ff}.bnav button.on::before{content:"";position:absolute;top:0;width:38px;height:3px;border-radius:0 0 3px 3px;background:#4aa8ff;box-shadow:0 0 10px #4aa8ff}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.wnav{background:none;border:0;box-shadow:none;padding:2px 0 6px}
+.ib{width:42px;height:42px;border-radius:50%;background:rgba(18,36,68,.75);border-color:rgba(110,160,255,.22)}
+.wt b{font:700 19px Inter}.wt span{color:var(--mu);font-size:13px}.wt button{color:#4aa8ff}
+.r15t small{color:var(--mu);text-transform:none;letter-spacing:0;font-size:12px}.r15t b{color:var(--ink)}.r15t em{color:#7cc0ff;background:rgba(74,168,255,.08);border-color:rgba(90,170,255,.45)}.r15v b{font:700 20px Inter!important;color:#7cc0ff!important}.r15b{background:rgba(110,160,255,.12)}.r15b i{background:linear-gradient(90deg,#2f7be8,#5cc8ff)}
+.hsum{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0}.hsum::before{display:none}
+.rgc{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;border-radius:18px;padding:16px;margin-bottom:10px}
+.rg{position:relative;width:132px;height:132px}.rg svg{width:132px;height:132px;filter:drop-shadow(0 0 6px rgba(70,170,255,.45))}
+.rgv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rgv b{font:800 27px Inter;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.rgv span{font-size:12px;color:var(--mu)}
+.rgl{display:flex;flex-direction:column;gap:11px}.rgl div{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#c9d8f2}
+.rgl i{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#06101f;background:var(--c);flex:none}
+.rgl b{margin-left:auto;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}.rgl .tsup{border-top:1px solid var(--gbd);padding-top:9px}.rgl .tsup span{padding-left:27px}.rgl .tsup b{color:#7cc0ff}
+.rgs{grid-column:1/-1;margin:0;font-size:13px;color:var(--mu);border-top:1px solid var(--gbd);padding-top:11px}.rgs em{font-style:normal;font-weight:600}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.tri>div,.tri-b{border-radius:15px;background:var(--card);border:1px solid var(--gbd);padding:11px 10px;display:flex;gap:9px;align-items:center;text-align:left;color:inherit}
+.tri .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(var(--rgb),.15);color:rgb(var(--rgb))}
+.tri .ico svg{width:18px;height:18px}
+.tri small{display:block;font-size:11.5px;color:var(--mu)}.tri b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.tri b.sm{font-size:12px;color:#7cc0ff;white-space:normal;line-height:1.2}
+.gyro{border-radius:15px;background:var(--card);border:1px solid var(--gbd);padding:10px 12px;font:600 14px Inter;margin-bottom:6px}
+.hdays{gap:8px}
+.hday{border-radius:15px}
+.hday summary{position:relative;padding-left:34px}
+.hday summary::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#3b4a66}
+.hday.has summary::before{background:#3aa0ff;box-shadow:0 0 8px #3aa0ff}
+.hday.fer summary::before{background:#ff7ab6;box-shadow:0 0 8px #ff7ab6}
+.dn b{font:700 15px Inter}.dt{font:700 16px Inter;font-variant-numeric:tabular-nums}
+.hday.today{border-color:rgba(74,168,255,.6)}
+.lnk{background:none;border:0;padding:0;color:#4aa8ff;font-weight:600;text-decoration:underline}
+.bm{margin-top:12px}.bmt{display:block;font:800 30px Inter;color:#3dd598;letter-spacing:-.02em;margin:-4px 0 10px}
+.bml{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}.bml div{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9d8f2}.bml b{font-variant-numeric:tabular-nums}
+.foot{color:var(--mu)}
+.hday.fer{box-shadow:none}
+.mcd,.mcd b,.mcd span,.pld,.mtot,.ms b,.plt b,.plw{font-family:Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums}.mtot{color:#7cc0ff!important;font-weight:800!important}.ms{border-radius:15px!important}
+.tri>div,.tri-b{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+.shh{margin:22px 2px 10px}.shh .sec-t{margin:0}.shh .btn{height:38px;font-size:13.5px;padding:0 12px}
+.rgc{grid-template-columns:124px 1fr;gap:14px}.rg,.rg svg{width:124px;height:124px}
 </style>
 </head>
 <body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><span class="sph">Touchez pour passer</span></div>
@@ -292,9 +355,9 @@ main{max-width:820px;margin:0 auto;padding:18px 16px calc(60px + env(safe-area-i
   const p=v.play();if(p&&p.catch)p.catch(off);setTimeout(off,10000)}}
 </script>
 <div class="aur" aria-hidden="true"></div>
-<header class="top"><div class="bar"><span class="brand"><i></i>Ambul'heure</span><button class="tbtn" id="inst" hidden>Installer l'appli</button></div></header>
-<nav class="tabs2" id="tabs2" aria-label="Sections"></nav>
+<header class="top"><div class="bar"><span class="brand"><svg class="sol" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#2f8cff"><rect x="-3" y="-11" width="6" height="22" rx="1"/><rect x="-3" y="-11" width="6" height="22" rx="1" transform="rotate(60)"/><rect x="-3" y="-11" width="6" height="22" rx="1" transform="rotate(-60)"/></g><path d="M0-7.5V7.5M-1.7-4.5c3.2 1 3.2 2.6 0 3.6s-3.2 2.6 0 3.6" stroke="#fff" stroke-width="1.1" fill="none"/></svg><span><b>Ambul'heure</b><small>Gestion du temps &amp; planning</small></span></span><span class="tr"><button class="tbtn" id="inst" hidden>Installer</button><button class="gear" data-tab="m" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div></header>
 <main id="app"></main>
+<nav class="bnav" id="bnav" aria-label="Sections"></nav>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="impf" accept="application/json,.json" hidden>
 <script>
@@ -352,24 +415,22 @@ function monthCalc(y,mo){let tte=0,days=0,pr=0,h25=0,h50=0,df=0;
 function saveH(){for(const k in H){if(!H[k].d.some(o=>Object.keys(o).length))delete H[k]}L.set("hrs",H)}
 
 /* ---------- affichage ---------- */
-function tabs(){$("#tabs2").innerHTML=[["h","Mes heures"],["p","Planning"]].map(([k,l])=>`<button class="tb2${(V.tab||"h")===k?" on":""}" data-tab="${k}">${l}</button>`).join("")}
-function render(){tabs();if(V.tab==="p"){planRender();return}render0();scopeInit();trophyCheck()}
+const NAVI={"h": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "p": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "s": "<path d=\"M6 20V10M12 20V4M18 20v-7\"/>", "m": "<circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/>"};
+function tabs(){$("#bnav").innerHTML=`<div>${[["h","Accueil"],["p","Planning"],["s","Stats"],["m","Plus"]].map(([k,l])=>`<button class="${(V.tab||"h")===k?"on":""}" data-tab="${k}"><svg viewBox="0 0 24 24">${NAVI[k]}</svg>${l}</button>`).join("")}</div>`}
+function render(){tabs();const t=V.tab||"h";if(t==="p"){planRender();return}if(t==="s"){statsRender();scopeInit();trophyCheck();return}if(t==="m"){plusRender();return}render0();trophyCheck()}
 function render0(){const k=V.w||ymd(monday(new Date()));V.w=k;const m=D12(k),W=wk(k),n=isoW(m),c=weekCalc(k),cur=k===ymd(monday(new Date()));
  const mEnd=addD(m,6),mo=mEnd.getMonth(),y=mEnd.getFullYear(),mc=monthCalc(y,mo),today=ymd(new Date());
  app.innerHTML=`<div class="wnav glass"><button class="ib" data-hw="-1" aria-label="Semaine précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
  <div class="wt"><b>Semaine n° ${n}</b><span>du ${frD(m)} au ${frD(mEnd)}</span>${cur?"":`<button data-hnow>Revenir à cette semaine</button>`}</div>
  <button class="ib" data-hw="1" aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>${HC.cyc===2?"":(()=>{const r=refCyc(k),pct=Math.min(100,r.tte/(HC.base*2*60)*100);return `<div class="r15 glass"><div class="r15t"><span><small>Repère 15 jours</small><b>du ${frD(r.start).slice(0,5)} au ${frD(r.end).slice(0,5)}</b></span><em>Semaine ${r.pos}/2</em><span class="r15v"><b>${hm(r.tte)}</b><small>sur ${HC.base*2} h</small></span></div><div class="r15b"><i style="width:${pct}%"></i></div></div>`})()}
  <section class="hsum hud" id="hsum">${hSum(c)}</section>
+ <h2 class="sec-t">Mes journées</h2>
  <div class="hdays">${W.d.map((o,i)=>hDay(o,i,c.ds[i],m,today)).join("")}</div>
- <section class="hud mo" id="hmo">${hMonth(mc,mo,y)}</section>
  <div class="shh"><h2 class="sec-t">Vue feuille</h2><button class="btn pri" data-hprint>Imprimer ou PDF de la semaine</button></div><div class="hsheet glass" id="hsheet">${hSheet(k,c)}</div>
- <h2 class="sec-t">Mes semaines</h2>
- <section class="mon" id="mon"><div class="mtop"><div><small><span class="hrt" id="mhrt">${svgI("heart")}</span>H / SEM · S${n}</small><div class="rd" id="mrd"></div></div><span class="alm" id="malm"></span></div>
- <div class="mfig"><svg id="ecg" aria-label="Tracé des heures de chaque semaine"></svg></div>
- <div class="mfoot"><div class="leg"><span><i style="background:#3dd598"></i>pas de sup</span><span><i style="background:#ffc84a"></i>sup 25 %</span><span><i style="background:#ff5a5f"></i>sup 50 %</span></div><span>Touche une semaine pour l'ouvrir</span></div></section>
- <details class="trph glass" id="trph">${trophySum()}</details>
- <h2 class="sec-t">Réglages et sauvegarde</h2>
- <details class="panel glass hcfg"><summary><b>Réglages du calcul</b><span>${HC.cyc===2?`Cycle de 2 semaines · sup au-delà de ${HC.base*2} h · ${HC.b25} premières à 25 %`:`Heures sup au-delà de ${HC.base} h · ${HC.b25} premières à 25 %`}${HC.rext?" · repas EXT non déduit":""}</span></summary>
+ <p class="foot">Outil indicatif : vérifie toujours avec ta fiche de paie.</p>`}
+function plusRender(){if(!V.w)V.w=ymd(monday(new Date()));app.innerHTML=`<h2 class="pgt">Plus</h2>
+ <section class="panel glass"><h2>Mon salaire</h2><div class="cfgr"><label>Taux horaire brut (€)<input type="number" inputmode="decimal" min="0" max="100" step="0.01" value="${HC.th||""}" placeholder="ex. 12,51" data-hc="th"></label></div><p class="how">Sert à estimer ton brut, dans l'accueil et dans les stats. Tu le trouves sur ta fiche de paie.</p></section>
+ <details class="panel glass hcfg" open><summary><b>Réglages du calcul</b><span>${HC.cyc===2?`Cycle de 2 semaines · sup au-delà de ${HC.base*2} h · ${HC.b25} premières à 25 %`:`Heures sup au-delà de ${HC.base} h · ${HC.b25} premières à 25 %`}${HC.rext?" · repas EXT non déduit":""}</span></summary>
  <div class="cfgr"><label>Nom (pour l'impression)<input type="text" value="${esc(HC.nom||"")}" data-hcs="nom" autocomplete="family-name"></label><label>Prénom<input type="text" value="${esc(HC.prenom||"")}" data-hcs="prenom" autocomplete="given-name"></label>
  <label>Durée de base de la semaine (h)<input type="number" min="0" max="60" step="0.5" value="${HC.base}" data-hc="base"></label><label>Heures sup à 25 % avant le passage à 50 % (h)<input type="number" min="0" max="30" step="0.5" value="${HC.b25}" data-hc="b25"></label>
  <label>Régulation des heures<select data-hcy><option value="1"${HC.cyc!==2?" selected":""}>Chaque semaine</option><option value="2"${HC.cyc===2?" selected":""}>Sur 2 semaines</option></select></label>
@@ -377,19 +438,30 @@ function render0(){const k=V.w||ymd(monday(new Date()));V.w=k;const m=D12(k),W=w
  <label>Pause repas prise à l'extérieur (EXT)<select data-hrext><option value="0"${HC.rext?"":" selected"}>Déduite comme les autres pauses</option><option value="1"${HC.rext?" selected":""}>Non déduite (comptée en travail)</option></select></label><label>Vidéo d'ouverture<select data-hintro><option value="jour"${introM()==="jour"?" selected":""}>Une fois par jour</option><option value="toujours"${introM()==="toujours"?" selected":""}>À chaque ouverture</option><option value="jamais"${introM()==="jamais"?" selected":""}>Jamais</option></select></label><label>Pause retirée au maximum par jour (min)<input type="number" min="0" max="240" step="5" value="${HC.pmax==null?60:HC.pmax}" data-hc="pmax"></label><label>Temps ajouté pour une journée sans pause (min)<input type="number" min="0" max="120" step="5" value="${HC.npm}" data-hc="npm"></label></div>
  <p class="how">Par défaut, chaque semaine : au-delà de 35 h, les 8 premières heures sup sont à 25 % et le reste à 50 %. Le repère de 15 jours (70 h) est affiché à titre indicatif. L'option « Sur 2 semaines » calcule les heures sup sur le cycle entier : la 1re semaine est provisoire, la 2e donne le résultat définitif.<br>Prime repas : chaque jour travaillé, sauf pause repas d'au moins 1 h prise à l'agence (ENT).<br>Journée sans pause : coche la case du jour. L'appli ajoute ${HC.npm} min en fin de service et tu notes toi-même ta pause de contrôle, aux heures que tu veux. Le temps effectif reste égal à ta vraie amplitude. Les autres jours, les pauses saisies sont déduites, dans la limite de ${HC.pmax==null?60:HC.pmax} min par jour.<br>Pause repas : elle est déduite du temps de travail, où qu'elle soit prise (ENT, DOM ou EXT), sauf si tu changes le réglage pour EXT.</p></details>
  <section class="panel glass"><h2>Sauvegarde</h2><p class="how">Tes heures restent sur ce téléphone, dans ce navigateur. Rien n'est envoyé sur internet. Pour changer de téléphone ou par sécurité, exporte un fichier de sauvegarde de temps en temps.</p>
- <div class="row"><button class="btn" data-hexp>Exporter mes heures</button><button class="btn" data-himp>Importer une sauvegarde</button><button class="btn dng" data-hclear>Vider cette semaine</button></div></section>
+ <div class="row"><button class="btn" data-hexp>Exporter mes heures</button><button class="btn" data-himp>Importer une sauvegarde</button><button class="btn dng" data-hclear>Vider la semaine n° ${isoW(D12(V.w))}</button></div></section>
 
  <p class="foot">Outil indicatif : vérifie toujours avec ta fiche de paie.</p>`}
-function hSum(c){const t=c.tot,cy=c.cy,two=cy.n===2;
- return `<div class="hbig"><small>Temps de travail effectif de la semaine</small><b>${hm(t.tte)}</b><span>${c.nd} jour${c.nd>1?"s":""} travaillé${c.nd>1?"s":""} · amplitude ${hm(t.amp)} · pauses ${hm(t.pz)}${t.bo?` (dont ${hm(t.bo)} ajoutées pour journées sans pause)`:""}</span></div>
- <div class="gyro g${gz(c)}"><span class="gi">${svgI("siren")}</span><span>${gPhrase(c)}</span></div>
- <div class="hpr"><span class="pill" style="--c:#3dd598">Primes repas : <b>${c.pr}</b></span>${two?`<span class="pill" style="--c:${cy.fin?"#3dd598":"#ffc84a"}">Semaine ${cy.pos}/2 du cycle · ${cy.fin?"heures sup définitives":"provisoire, régularisé la semaine prochaine"}</span>`:""}</div>
- <div class="hcy"><small>${two?`Cycle de 2 semaines · du ${frD(cy.start)} au ${frD(cy.end)} · ${hm(cy.tte)} effectives sur ${HC.base*2} h`:`Heures sup de la semaine · base ${HC.base} h`}</small></div>
- <div class="hk"><div style="--c:#4ea8ff"><small>Heures normales</small><b>${hm(c.norm)}</b><span>jusqu'à ${HC.base*cy.n} h</span></div>
- <div style="--c:#ffc84a"><small>Heures sup à 25 %</small><b>${hm(c.h25)}</b><span>${HC.b25} premières</span></div>
- <div style="--c:#ff5a5f"><small>Heures sup à 50 %</small><b>${hm(c.h50)}</b><span>au-delà</span></div>
- <div style="--c:#00e5ff"><small>Total heures sup</small><b>${hm(c.hs)}</b><span>${two?(cy.fin?"définitif":"provisoire"):"semaine"}</span></div></div>
- <div class="hbar"><i style="width:${pc(c.norm,c)}%;background:#4ea8ff"></i><i style="width:${pc(c.h25,c)}%;background:#ffc84a"></i><i style="width:${pc(c.h50,c)}%;background:#ff5a5f"></i></div>`}
+function statsRender(){if(!V.w)V.w=ymd(monday(new Date()));if(!V.sm){const e=addD(D12(V.w),6);V.sm=[e.getFullYear(),e.getMonth()]}const [y,mo]=V.sm,mc=monthCalc(y,mo),n=isoW(D12(V.w));
+ app.innerHTML=`<h2 class="pgt">Stats</h2><div class="wnav"><button class="ib" data-sm="-1" aria-label="Mois précédent"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wt"><b>${MOIS[mo][0].toUpperCase()+MOIS[mo].slice(1)} ${y}</b><span>récap du mois</span></div><button class="ib" data-sm="1" aria-label="Mois suivant"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+ <section class="hud mo" id="hmo">${hMonth(mc,mo,y)}</section>${brutMois(mc)}
+ <h2 class="sec-t">Mes semaines</h2>
+ <section class="mon" id="mon"><div class="mtop"><div><small><span class="hrt" id="mhrt">${svgI("heart")}</span>H / SEM · S${n}</small><div class="rd" id="mrd"></div></div><span class="alm" id="malm"></span></div>
+ <div class="mfig"><svg id="ecg" aria-label="Tracé des heures de chaque semaine"></svg></div>
+ <div class="mfoot"><div class="leg"><span><i style="background:#3dd598"></i>pas de sup</span><span><i style="background:#ffc84a"></i>sup 25 %</span><span><i style="background:#ff5a5f"></i>sup 50 %</span></div><span>Touche une semaine pour l'ouvrir</span></div></section>
+ <details class="trph glass" id="trph">${trophySum()}</details>
+`}
+function ringArc(r,from,len,col){const C=2*Math.PI*r;return len>0?`<circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*len/100).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-C*from/100).toFixed(1)}" transform="rotate(-90 66 66)"/>`:""}
+function brutSem(c){const th=HC.th;if(!th)return null;return (c.norm*th+c.h25*th*1.25+c.h50*th*1.5)/60}
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+function hSum(c){const t=c.tot,cy=c.cy,two=cy.n===2,a=+pc(c.norm,c),b=+pc(c.h25,c),d=+pc(c.h50,c),br=brutSem(c);
+ return `<div class="rgc glass"><div class="rg"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(110,160,255,.14)" stroke-width="11"/>${ringArc(56,0,a,"url(#rgg)")}${ringArc(56,a,b,"#ffb340")}${ringArc(56,a+b,d,"#ff5a6a")}<defs><linearGradient id="rgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#2f7be8"/></linearGradient></defs></svg><div class="rgv"><b>${hm(t.tte)}</b><span>${two?"ce cycle":"cette semaine"}</span></div></div>
+ <div class="rgl"><div style="--c:#3dd598"><i>✓</i><span>Normales</span><b>${hm(c.norm)}</b></div><div style="--c:#ffb340"><i>+</i><span>Sup 25 %</span><b>${hm(c.h25)}</b></div><div style="--c:#ff5a6a"><i>+</i><span>Sup 50 %</span><b>${hm(c.h50)}</b></div><div class="tsup"><span>Total sup</span><b>${hm(c.hs)}</b></div></div>
+ <p class="rgs">${c.nd} jour${c.nd>1?"s":""} travaillé${c.nd>1?"s":""} · amplitude ${hm(t.amp)} · pauses ${hm(t.pz)}${t.bo?` (dont ${hm(t.bo)} ajoutées pour journées sans pause)`:""}${two?`<br><em style="color:${cy.fin?"#3dd598":"#ffc84a"}">Semaine ${cy.pos}/2 du cycle · ${cy.fin?"heures sup définitives":"provisoire, régularisé la semaine prochaine"}</em>`:""}</p></div>
+ <div class="tri"><div style="--rgb:90,170,255"><span class="ico">${svgI("food")}</span><span><small>Repas</small><b>${c.pr}</b></span></div><div style="--rgb:255,179,64"><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span><small>Paniers</small><b>${eur(c.pr*PRIME)}</b></span></div>${br==null?`<button class="tri-b" data-tab="m" style="--rgb:61,213,152"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><small>Brut estimé</small><b class="sm">Mon taux ›</b></span></button>`:`<div style="--rgb:61,213,152"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><small>Brut estimé</small><b>${Math.round(br)} €</b></span></div>`}</div>
+ <div class="gyro g${gz(c)}"><span class="gi">${svgI("siren")}</span><span>${gPhrase(c)}</span></div>`}
+function brutMois(mc){const th=HC.th;if(!th)return `<section class="panel glass bm"><h2>Brut estimé du mois</h2><p class="how">Indique ton taux horaire dans <button class="lnk" data-tab="m">Plus</button> pour voir ton brut estimé.</p></section>`;
+ const mens=HC.base*52/12,b0=mens*th,b25=mc.h25*th*1.25/60,b50=mc.h50*th*1.5/60,bd=mc.df*23.9,tot=b0+b25+b50+bd,L=(a,b)=>`<div><span>${a}</span><b>${eur(b)}</b></div>`;
+ return `<section class="panel glass bm"><h2>Brut estimé du mois</h2><b class="bmt">${eur(tot)}</b><div class="bml">${L(`Base ${mens.toFixed(2).replace(".",",")} h × ${String(th).replace(".",",")} €`,b0)}${L(`Sup 25 % · ${hm(mc.h25)}`,b25)}${L(`Sup 50 % · ${hm(mc.h50)}`,b50)}${L(`Dimanches et fériés · ${mc.df}`,bd)}</div><p class="how">Les primes repas (${eur(mc.pr*PRIME)}) viennent en plus, sans charges. Estimation indicative : vérifie avec ta fiche de paie.</p></section>`}
 const PRIME=9.69;
 function monthDays(y,mo){const r={};for(const k in H){const m=D12(k),c=weekCalc(k);c.ds.forEach((dc,i)=>{const d=addD(m,i);if(d.getFullYear()===y&&d.getMonth()===mo&&dc.amp)r[d.getDate()]={t:dc.tte,k}})}return r}
 function hMonth(mc,mo,y){const D=monthDays(y,mo),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7,td=new Date(),isM=td.getFullYear()===y&&td.getMonth()===mo;
@@ -398,7 +470,7 @@ function hMonth(mc,mo,y){const D=monthDays(y,mo),n=new Date(y,mo+1,0).getDate(),
  for(let d=1;d<=n;d++){const x=D[d],L=lvl(x&&x.t),we=(off+d-1)%7>=5;
   cells+=`<button class="mcd l${L}${we?" we":""}${isM&&td.getDate()===d?" tdy":""}"${x?` data-hgo="${x.k}" title="${d} ${MOIS[mo]} : ${hm(x.t)}"`:" disabled"}><span>${d}</span>${x?`<b>${Math.floor(x.t/60)}h${x.t%60?String(x.t%60).padStart(2,"0"):""}</b>`:""}</button>`}
  const hs=mc.h25+mc.h50,p25=hs?mc.h25*100/hs:0,moy=mc.days?Math.round(mc.tte/mc.days):0;
- return `<div class="mhd"><div><span class="lbl">// ${MOIS[mo]} ${y}</span><b class="mtot">${hm(mc.tte)}</b><small>effectives sur ${mc.days} jour${mc.days>1?"s":""}${mc.days?` · moyenne ${hm(moy)} / jour`:""}</small></div></div>
+ return `<div class="mhd"><div><span class="lbl">Total du mois</span><b class="mtot">${hm(mc.tte)}</b><small>effectives sur ${mc.days} jour${mc.days>1?"s":""}${mc.days?` · moyenne ${hm(moy)} / jour`:""}</small></div></div>
  <div class="mcal"><div class="mwd">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="mgrid">${cells}</div>
  <div class="mleg"><span>Moins</span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>Plus de 11 h</span></div></div>
  <div class="mst">
@@ -411,7 +483,7 @@ const pc=(v,c)=>{const mx=Math.max(c.cy.tte,HC.base*60*c.cy.n);return mx?(v*100/
 const ti=(i,f,v)=>`<input type="time" value="${v||""}" data-h="${i}|${f}">`;
 const lieu=(i,k,v)=>`<select data-h="${i}|${k}.2"><option value="">Lieu</option>${["ENT","DOM","EXT"].map(x=>`<option${v===x?" selected":""}>${x}</option>`).join("")}</select>`;
 function hDay(o,i,dc,m,today){const d=addD(m,i);
- return `<details class="hday glass${o.f?" fer":""}${ymd(d)===today?" today":""}" id="hd${i}"><summary><span class="dn"><b>${DAYS7[i]}</b><small>${frD(d)}${o.f?" · férié":""}${ymd(d)===today?" · aujourd'hui":""}</small></span><span class="dt" id="hdt${i}">${dc.amp?hm(dc.tte):"—"}</span>${chev}</summary>
+ return `<details class="hday glass${o.f?" fer":""}${dc.amp?" has":""}${ymd(d)===today?" today":""}" id="hd${i}"><summary><span class="dn"><b>${DAYS7[i]}</b><small>${frD(d)}${o.f?" · férié":""}${ymd(d)===today?" · aujourd'hui":""}</small></span><span class="dt" id="hdt${i}">${dc.amp?hm(dc.tte):"—"}</span>${chev}</summary>
  <div class="hb"><div class="hrow main"><label>Prise de service${ti(i,"s",o.s)}</label><label><span>Fin de service <span class="fer2" id="hfe${i}">${feTxt(dc)}</span></span>${ti(i,"e",dc.bo?dc.fe:o.e).replace("<input ",dc.bo?'<input class="ret" ':"<input ")}</label><button class="hx" data-hx="${i}|s" aria-label="Effacer cette ligne" title="Effacer">${X}</button><div class="cks"><label class="ck"><input type="checkbox" data-h="${i}|f"${o.f?" checked":""}> Jour férié</label><label class="ck nsk"><input type="checkbox" data-h="${i}|ns"${o.ns?" checked":""}> Journée sans pause<small>+${HC.npm} min en fin de service · note ta pause de contrôle</small></label></div></div>
  ${PT.map(([k,n,h])=>{const p=o[k]||[];return `<div class="hrow pz" style="--pc:${({l:"#00e5ff",r:"#3dd598",a:"#b07bff"})[k]}"><span class="pl"><b>${n}</b><small>${h}</small></span><label>Début${ti(i,k+".0",p[0])}</label><label>Fin${ti(i,k+".1",p[1])}</label><label>Lieu${lieu(i,k,p[2])}</label><button class="hx" data-hx="${i}|${k}" aria-label="Effacer cette pause" title="Effacer">${X}</button></div>`}).join("")}
  <div class="hres" id="hr${i}">${hRes(dc)}</div></div></details>`}
@@ -427,7 +499,7 @@ function hSheet(k,c){const W=wk(k),m=D12(k),T=x=>(x||"").replace(":","h");const 
  <tr><th>Jour</th><th class="g">Prise</th><th>Fin</th><th class="g">Légale</th><th>Repas</th><th>Autre</th><th class="g">Ampl.</th><th>Pauses</th><th>Effectif</th></tr></thead><tbody>
  ${W.d.map((o,i)=>{const dc=c.ds[i];return `<tr${o.f?' class="fer"':""}><td><b>${DAYS7[i].slice(0,3)}.</b><small>${frD(addD(m,i)).slice(0,5)}</small></td><td class="g">${T(o.s)}</td><td>${dc.bo?`${T(dc.fe)}<small>réel<br>${T(o.e)}</small>`:T(o.e)}</td><td class="g">${P(o.l)}</td><td>${P(o.r)}</td><td>${P(o.a)}</td><td class="g">${dc.amp?hm(dc.amp):""}</td><td>${dc.amp?hm(dc.pz):""}</td><td><b>${dc.amp?hm(dc.tte):""}</b></td></tr>`}).join("")}
  <tr class="tot"><td colspan="6">Total semaine</td><td class="g">${hm(c.tot.amp)}</td><td>${hm(c.tot.pz)}</td><td><b>${hm(c.tot.tte)}</b></td></tr></tbody></table>`}
-function hRefresh(){const k=V.w,c=weekCalc(k),me=addD(D12(k),6);setTimeout(()=>{scopeInit();trophyCheck()},0);$("#hsum").innerHTML=hSum(c);$("#hsheet").innerHTML=hSheet(k,c);$("#hmo").innerHTML=hMonth(monthCalc(me.getFullYear(),me.getMonth()),me.getMonth(),me.getFullYear());c.ds.forEach((dc,i)=>{$("#hdt"+i).textContent=dc.amp?hm(dc.tte):"—";$("#hr"+i).innerHTML=hRes(dc);$("#hfe"+i).textContent=feTxt(dc);feSync(i,dc)})}
+function hRefresh(){const k=V.w,c=weekCalc(k),q=id=>document.getElementById(id);setTimeout(()=>{scopeInit();trophyCheck()},0);if(q("hsum"))q("hsum").innerHTML=hSum(c);if(q("hsheet"))q("hsheet").innerHTML=hSheet(k,c);if(q("hmo")&&V.sm)q("hmo").innerHTML=hMonth(monthCalc(V.sm[0],V.sm[1]),V.sm[1],V.sm[0]);if(q("hdt0"))c.ds.forEach((dc,i)=>{$("#hdt"+i).textContent=dc.amp?hm(dc.tte):"—";q("hd"+i).classList.toggle("has",!!dc.amp);$("#hr"+i).innerHTML=hRes(dc);$("#hfe"+i).textContent=feTxt(dc);feSync(i,dc)})}
 function rerender(){const op=new Set([...document.querySelectorAll(".hday[open]")].map(d=>d.id));const y=window.scrollY;render();op.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});window.scrollTo(0,y)}
 
 
@@ -538,7 +610,7 @@ function planDay0(d){const k=ymd(d);if(PL.ov[k])return {s:PL.ov[k],ov:1};const w
 function nextGarde(){if(!PL.anc)return null;let d=D12(ymd(new Date()));for(let n=0;n<70;n++){if(planDay(d).s==="G")return d;d=addD(d,1)}return null}
 function planClean(){let ch=0;for(const k of Object.keys(PL.ov)){const x=PL.ov[k];delete PL.ov[k];if(x!==planDay(D12(k)).s)PL.ov[k]=x;else ch=1}if(ch)savePL()}
 function planRender(){planClean();const now=new Date();if(!V.pm)V.pm=[now.getFullYear(),now.getMonth()];const [y,mo]=V.pm;
- if(!PL.anc){app.innerHTML=`<section class="hud plset"><span class="lbl">// Planning</span><h2>Ton planning de permanences</h2><p class="how">Indique la date de ton <b>prochain samedi de permanence</b>. L'appli calcule ensuite tout ton cycle de 4 semaines : repos le lundi et le jeudi de ta semaine de garde, mardi ou mercredi à choisir avec ton binôme la semaine suivante, puis deux semaines du lundi au vendredi. Avant ta première permanence, l'appli compte des semaines classiques : travail du lundi au vendredi, repos le week-end.</p><div class="plin"><input type="date" id="planc" value=""><button class="btn pri" data-panc>Valider</button></div></section>`;return}
+ if(!PL.anc){app.innerHTML=`<section class="hud plset"><span class="lbl">Planning</span><h2>Ton planning de permanences</h2><p class="how">Indique la date de ton <b>prochain samedi de permanence</b>. L'appli calcule ensuite tout ton cycle de 4 semaines : repos le lundi et le jeudi de ta semaine de garde, mardi ou mercredi à choisir avec ton binôme la semaine suivante, puis deux semaines du lundi au vendredi. Avant ta première permanence, l'appli compte des semaines classiques : travail du lundi au vendredi, repos le week-end.</p><div class="plin"><input type="date" id="planc" value=""><button class="btn pri" data-panc>Valider</button></div></section>`;return}
  const first=new Date(y,mo,1),off=(first.getDay()+6)%7,start=addD(first,-off),n=new Date(y,mo+1,0).getDate(),rows=Math.ceil((off+n)/7),today=ymd(now);
  let grid="",cnt={T:0,R:0,G:0,C:0,Q:0,S:0,M:0,F:0},s2=[];
  for(let r=0;r<rows;r++){const wm=addD(start,7*r),w=cyc(wm);grid+=`<span class="plw${w===0?" g":""}">${w===9?"–":"S"+(w+1)}</span>`;
@@ -547,7 +619,7 @@ function planRender(){planClean();const now=new Date();if(!V.pm)V.pm=[now.getFul
    grid+=`<button class="pld s${pd.s}${inM?"":" out"}${k===today?" tdy":""}${pd.ov?" ov":""}${ferie(d)?" fer":""}" data-pd="${k}" style="--c:${(ST[pd.s]||ST.R)[1]}"><span>${d.getDate()}</span>${pd.s==="G"||pd.s==="S"?svgI("siren"):pd.s==="M"?"<em>+</em>":pd.s==="F"||ferie(d)?"<em class=\"fe\">FÉRIÉ</em>":pd.s==="Q"?"<em>?</em>":""}</button>`}}
  const ng=nextGarde(),dd=ng?Math.round((ng-D12(today))/864e5):null;
  const uniq=[...new Set(s2.map(ymd))].map(D12).filter(wm=>ymd(addD(wm,2))>=today);
- app.innerHTML=`${ng?`<section class="hud plnext"><span class="lbl">// Prochaine permanence</span><b>${["dim.","lun.","mar.","mer.","jeu.","ven.","sam."][ng.getDay()]} ${frD(ng).slice(0,5)}${ng.getDay()===6?` – dim. ${frD(addD(ng,1)).slice(0,5)}`:""}</b><span>${dd===0?"C'est aujourd'hui !":dd===1?"C'est demain":`Dans ${dd} jours`}</span></section>`:""}
+ app.innerHTML=`${ng?`<section class="hud plnext"><span class="lbl">Prochaine permanence</span><b>${["dim.","lun.","mar.","mer.","jeu.","ven.","sam."][ng.getDay()]} ${frD(ng).slice(0,5)}${ng.getDay()===6?` – dim. ${frD(addD(ng,1)).slice(0,5)}`:""}</b><span>${dd===0?"C'est aujourd'hui !":dd===1?"C'est demain":`Dans ${dd} jours`}</span></section>`:""}
  <div class="wnav glass"><button class="ib" data-pm="-1" aria-label="Mois précédent"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wt"><b>${MOIS[mo][0].toUpperCase()+MOIS[mo].slice(1)} ${y}</b></div><button class="ib" data-pm="1" aria-label="Mois suivant"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
  <div class="plst">${[["T","Travail",cnt.T,1],["G","Garde",cnt.G,1],["S","SAMU",cnt.S,0],["R","Repos",cnt.R+cnt.F,1,cnt.F?`dont ${cnt.F} férié${cnt.F>1?"s":""}`:""],["C","Congé",cnt.C,0],["M","Arrêt",cnt.M,0]].filter(x=>x[3]||x[2]).map(x=>`<div class="plt" style="--c:${ST[x[0]][1]}"><b>${x[2]}</b><span>${x[1]}</span>${x[4]?`<small>${x[4]}</small>`:""}</div>`).join("")}</div>
  <section class="plcal glass"><div class="plhd"><span></span>${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="plgr">${grid}</div>
@@ -602,6 +674,7 @@ $("#impf").addEventListener("change",async e=>{const f=e.target.files[0];e.targe
 /* ---------- clics ---------- */
 document.addEventListener("click",e=>{const t=e.target;
  const tb=t.closest("[data-tab]");if(tb){V.tab=tb.dataset.tab;render();window.scrollTo(0,0);return}
+ const smb=t.closest("[data-sm]");if(smb){let [y,mo]=V.sm;mo+=+smb.dataset.sm;if(mo<0){mo=11;y--}if(mo>11){mo=0;y++}V.sm=[y,mo];render();return}
  if(V.tab==="p"){
   const pm=t.closest("[data-pm]");if(pm){let [y,mo]=V.pm;mo+=+pm.dataset.pm;if(mo<0){mo=11;y--}if(mo>11){mo=0;y++}V.pm=[y,mo];render();return}
   if(t.closest("[data-panc]")){const v=$("#planc").value;if(!v){toast("Choisis une date");return}const d=D12(v);if(d.getDay()!==6){toast("Choisis un samedi de permanence");return}PL.anc=v;savePL();render();toast("Planning calé sur le "+frD(d).slice(0,5));return}
@@ -612,7 +685,7 @@ document.addEventListener("click",e=>{const t=e.target;
   return}
  const w=t.closest("[data-hw]");if(w){V.w=ymd(addD(D12(V.w),7*+w.dataset.hw));render();return}
  if(t.closest("[data-hnow]")){V.w=null;render();return}
- const g=t.closest("[data-hgo]");if(g){V.w=g.dataset.hgo;render();window.scrollTo(0,0);return}
+ const g=t.closest("[data-hgo]");if(g){V.w=g.dataset.hgo;V.tab="h";render();window.scrollTo(0,0);return}
  const hx=t.closest("[data-hx]");if(hx){const[i,k]=hx.dataset.hx.split("|"),o=wk(V.w).d[+i];if(k==="s"){delete o.s;delete o.e}else delete o[k];saveH();rerender();return}
  if(t.closest("[data-hprint]")){hPrint();return}
  if(t.closest("[data-hexp]")){exportData();return}
