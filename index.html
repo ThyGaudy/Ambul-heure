@@ -6,7 +6,7 @@
 <title>Ambul'heure</title>
 <meta name="claude:search" content="Ambul'heure : appli de relevé du temps de travail pour ambulanciers : on saisit chaque jour la prise et la fin de service et les pauses. Elle calcule le temps effectif, les heures sup à 25 % et 50 %, les primes repas et un résumé du mois. Interface sombre façon tableau de bord néon, feuille de pointage hebdomadaire imprimable.">
 <meta name="description" content="Relevé du temps de travail : heures normales, heures sup à 25 % et 50 %, primes repas.">
-<meta name="theme-color" content="#040814">
+<meta name="theme-color" content="#030b1f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -293,7 +293,7 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
 .top{background:rgba(3,11,30,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .top::after{background:var(--gbd);opacity:1}
 .bar{padding:12px 16px}
-.brand{gap:12px;font:inherit}.brand .sol{width:40px;height:40px;flex:none}.brand>span{display:flex;flex-direction:column;line-height:1.15}.brand b{font:800 20px Inter;letter-spacing:-.02em;color:#fff}.brand b em{font-style:normal;color:#d4f53c}.brand small{font-size:12.5px;color:var(--mu)}
+.brand{gap:12px;font:inherit}.brand .sol{width:42px;height:42px;flex:none;border-radius:10px;filter:drop-shadow(0 0 6px rgba(212,245,60,.25))}.brand>span{display:flex;flex-direction:column;line-height:1.15}.brand b{font:800 20px Inter;letter-spacing:-.02em;color:#fff}.brand b em{font-style:normal;color:#d4f53c}.brand small{font-size:12.5px;color:var(--mu)}
 .tr{display:flex;gap:8px;align-items:center}
 .gear{width:42px;height:42px;border-radius:13px;border:1px solid var(--gbd);background:rgba(9,28,64,.92);display:grid;place-items:center;color:#b9cdf0}
 .gear svg,.bnav svg,.tri .ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -362,7 +362,7 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   const p=v.play();if(p&&p.catch)p.catch(off);setTimeout(off,10000)}}
 </script>
 <div class="aur" aria-hidden="true"></div>
-<header class="top"><div class="bar"><span class="brand"><svg class="sol" viewBox="-55 -55 110 110" aria-hidden="true"><defs><linearGradient id="solg" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#2b7fe0"/><stop offset="1" stop-color="#1557b8"/></linearGradient><rect id="sola" x="-15.5" y="-50" width="31" height="100" rx="3"/><path id="soln" d="M3 36C15 31 14 22 0 19C-14 16-14 6 0 3C14 0 14-10 0-13C-12-16-12-24-2-27C4-29 9-28 11-26"/></defs><g fill="#fff"><use href="#sola" transform="scale(1.09)"/><use href="#sola" transform="rotate(60) scale(1.09)"/><use href="#sola" transform="rotate(-60) scale(1.09)"/></g><g fill="url(#solg)"><use href="#sola"/><use href="#sola" transform="rotate(60)"/><use href="#sola" transform="rotate(-60)"/></g><g stroke-linecap="round" fill="none"><path d="M0-37V41M-3-37h6" stroke="#fff" stroke-width="5.5"/><use href="#soln" stroke="#1d6ad0" stroke-width="8.5"/><use href="#soln" stroke="#fff" stroke-width="4.6"/></g><ellipse cx="12.5" cy="-25.3" rx="4.2" ry="3" transform="rotate(25 12.5 -25.3)" fill="#fff"/></svg><span><b>Ambul'<em>heure</em></b><small>Gestion du temps &amp; planning</small></span></span><span class="tr"><button class="tbtn" id="inst" hidden>Installer</button><button class="gear" data-tab="m" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div></header>
+<header class="top"><div class="bar"><span class="brand"><img class="sol" src="logo-96.png" alt="" width="40" height="40"><span><b>Ambul'<em>heure</em></b><small>Gestion du temps &amp; planning</small></span></span><span class="tr"><button class="tbtn" id="inst" hidden>Installer</button><button class="gear" data-tab="m" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div></header>
 <main id="app"></main>
 <nav class="bnav" id="bnav" aria-label="Sections"></nav>
 <div class="toast" id="toast" role="status"></div>
