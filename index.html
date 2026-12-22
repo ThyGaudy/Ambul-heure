@@ -347,9 +347,9 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .hres b,.hsheet td:last-child b,.hsheet tr.tot td{color:#22e4f2}
 
 /* passepoil de la veste : argent + fluo */
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;opacity:1!important;background:linear-gradient(180deg,#aeb5bd 0 3px,#c8f526 3px 5px)!important;box-shadow:0 0 10px rgba(200,245,38,.25)}
-.bnav{border-top:0!important}.bnav::before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:linear-gradient(180deg,#c8f526 0 2px,#aeb5bd 2px 5px);box-shadow:0 0 10px rgba(200,245,38,.2)}
-.rgc{position:relative;overflow:hidden}.rgc::before{content:"";position:absolute;left:18px;right:18px;top:0;height:4px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#aeb5bd 0 2px,#c8f526 2px 4px)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;opacity:1!important;background:linear-gradient(180deg,#aeb5bd 0 3px,#c8f526 3px 5px)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);}
+.bnav{border-top:0!important}.bnav::before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:linear-gradient(180deg,#c8f526 0 2px,#aeb5bd 2px 5px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);}
+.rgc{position:relative;overflow:hidden}.rgc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);background:linear-gradient(180deg,#aeb5bd 0 2px,#c8f526 2px 4px)}
 .panel h2,.sec-t{position:relative}
 </style>
 </head>
