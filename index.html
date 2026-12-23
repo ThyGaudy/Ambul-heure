@@ -397,6 +397,19 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .hday summary::before{top:25px!important}
 .pzh{align-items:center}.pzh .hx{align-self:center;margin:-8px -6px -8px 0}
 @media(max-width:389px){.pzr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 122px;gap:6px}.hrow input.tin{padding:0;font-size:16px}.hrow.pz{padding:10px}}
+/* ===== compteur du cycle ===== */
+.cpt{position:relative;overflow:hidden;border-radius:20px;padding:14px 14px 12px;margin-bottom:10px}
+.cpt::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(180deg,#aeb5bd 0 2px,#c8f526 2px 4px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.cph{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mu)}.cph b{color:var(--ink);font-weight:600}
+.cph em{font-style:normal;font-weight:700;font-size:12px;color:#22e4f2;background:rgba(34,228,242,.08);border:1px solid rgba(34,228,242,.45);border-radius:99px;padding:3px 10px}
+.cpg{position:relative;max-width:330px;margin:-2px auto 0}.cpg svg{display:block;width:100%;height:auto}
+.cpg text{font:600 11.5px Inter,system-ui,sans-serif;fill:#93a5c4}
+.cpv{position:absolute;left:0;right:0;top:38%;text-align:center}.cpv b{display:block;font:800 46px/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#fff}.cpv span{display:block;margin-top:7px;font-size:13px;color:var(--mu)}
+.cpr{text-align:center;font-size:14px;font-weight:600;margin:0 0 10px;color:var(--c)}.cpr b{color:#22e4f2;font-weight:700}
+.cp3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cp3 div{border-radius:13px;padding:8px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border:1px solid color-mix(in srgb,var(--c) 32%,transparent)}
+.cp3 small{display:block;font-size:12px;color:#b9c8e4}.cp3 b{font:700 18px Inter;font-variant-numeric:tabular-nums;color:var(--c)}.cp3 .z b{color:#93a5c4}
+.cpf{margin:10px 0 0;text-align:center;font-size:min(12.5px,3.15vw);color:var(--mu);white-space:nowrap}
+.tri>div,.tri-b{display:grid!important;grid-template-columns:22px minmax(0,1fr);gap:0 7px!important;align-items:center!important;padding:10px!important}.tri>div>span:last-child,.tri-b>span:last-child{display:contents}.tri .ico{width:22px;height:22px;border-radius:7px}.tri .ico svg{width:14px;height:14px}.tri small{white-space:nowrap;font-size:min(11.5px,3vw)}.tri b{grid-column:1/-1;margin-top:5px;font-size:16px}
 </style>
 </head>
 <body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><span class="sph">Touchez pour passer</span></div>
@@ -508,7 +521,7 @@ function render0(){const k=V.w||ymd(monday(new Date()));V.w=k;const m=D12(k),W=w
  const mEnd=addD(m,6),mo=mEnd.getMonth(),y=mEnd.getFullYear(),mc=monthCalc(y,mo),today=ymd(new Date());
  app.innerHTML=`<div class="wnav glass"><button class="ib" data-hw="-1" aria-label="Semaine précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
  <div class="wt"><b>Semaine n° ${n}</b><span>du ${frD(m)} au ${frD(mEnd)}</span>${cur?"":`<button data-hnow>Revenir à cette semaine</button>`}</div>
- <button class="ib" data-hw="1" aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>${(()=>{const r=refCyc(k),pct=Math.min(100,r.tte/(HC.base*2*60)*100);return `<div class="r15 glass"><div class="r15t"><span><small>${HC.cyc===2?"Cycle de 15 jours":"Repère 15 jours"}</small><b>du ${frD(r.start).slice(0,5)} au ${frD(r.end).slice(0,5)}</b></span><em>Semaine ${r.pos}/2</em><span class="r15v"><b>${hm(r.tte)}</b><small>sur ${HC.base*2} h</small></span></div><div class="r15b"><i style="width:${pct}%"></i></div></div>`})()}
+ <button class="ib" data-hw="1" aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>${HC.cyc===2?"":(()=>{const r=refCyc(k),pct=Math.min(100,r.tte/(HC.base*2*60)*100);return `<div class="r15 glass"><div class="r15t"><span><small>${HC.cyc===2?"Cycle de 15 jours":"Repère 15 jours"}</small><b>du ${frD(r.start).slice(0,5)} au ${frD(r.end).slice(0,5)}</b></span><em>Semaine ${r.pos}/2</em><span class="r15v"><b>${hm(r.tte)}</b><small>sur ${HC.base*2} h</small></span></div><div class="r15b"><i style="width:${pct}%"></i></div></div>`})()}
  <section class="hsum hud" id="hsum">${hSum(c)}</section>
  <h2 class="sec-t">Mes journées</h2>
  <div class="hdays">${W.d.map((o,i)=>hDay(o,i,c.ds[i],m,today)).join("")}</div>
@@ -545,10 +558,22 @@ function statsRender(){if(!V.w)V.w=ymd(monday(new Date()));const n=isoW(D12(V.w)
 function ringArc(r,from,len,col){const C=2*Math.PI*r;return len>0?`<circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*len/100).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-C*from/100).toFixed(1)}" transform="rotate(-90 66 66)"/>`:""}
 function brutSem(c){const th=HC.th;if(!th)return null;return (c.norm*th+c.h25*th*1.25+c.h50*th*1.5)/60}
 const eur=v=>v.toFixed(2).replace(".",",")+" €";
+/* compteur : zone normale, puis 25 %, puis 50 % */
+function cptH(c){const cy=c.cy,n=cy.n,B=HC.base*60*n,S=B+HC.b25*60*n,M=Math.max(S+7*60*n,cy.tte*1.05),T=cy.tte,cx=170,yy=158,R=122,
+ an=v=>(188-196*v/M)*Math.PI/180,pt=(v,q)=>[(cx+q*Math.cos(an(v))).toFixed(1),(yy-q*Math.sin(an(v))).toFixed(1)],
+ arc=(x,y,col,w,o,cap)=>{if(y-x<.5)return "";const p=pt(x,R),q=pt(y,R);return `<path d="M${p} A${R} ${R} 0 ${196*(y-x)/M>180?1:0} 1 ${q}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${o}" stroke-linecap="${cap||"butt"}"/>`},
+ z=T>S?"#ff5a6a":T>B?"#ffb340":"#c8f526",g=60*30/M;let tk="";
+ for(let h=0;h<=M/60;h+=5*n/2){const v=h*60,big=h%(5*n)===0,p=pt(v,R-13),q=pt(v,R-(big?22:18));tk+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${v<=T?"#dfe8fa":"#3d5380"}" stroke-width="${big?2:1.2}"/>`}
+ const lb=(v,col)=>{const p=pt(v,R+21);return `<text x="${p[0]}" y="${+p[1]+4}" text-anchor="middle" style="fill:${col}">${v/60}</text>`},e=pt(T,R),
+ rest=B-T,msg=T>S?`<b>Total sup ${hm(T-B)}</b>`:T>B?`<b>Total sup ${hm(T-B)}</b> · ${hm(S-T)} avant les 50 %`:T===B?"Pile à la base":`Encore ${hm(rest)} avant les heures sup`;
+ return `<div class="cpt glass"><div class="cph"><span>${n===2?"Cycle ":"Semaine "}<b>du ${frD(cy.start).slice(0,5)} au ${frD(cy.end).slice(0,5)}</b></span>${n===2?`<em>Semaine ${cy.pos}/2</em>`:""}</div>
+ <div class="cpg"><svg viewBox="0 18 340 164" role="img" aria-label="${hm(T)} sur ${B/60} heures">${arc(0,B,"#5b86d6",14,.24)}${arc(B+6,S,"#ffb340",14,.32)}${arc(S+6,M,"#ff5a6a",14,.34)}${tk}
+ <g style="filter:drop-shadow(0 0 5px ${z}88)">${arc(0,Math.min(T,B),"#c8f526",14,1)}${arc(B+6,Math.min(T,S),"#ffb340",14,1)}${arc(S+6,T,"#ff5a6a",14,1)}</g>${T?`<circle cx="${e[0]}" cy="${e[1]}" r="10.5" fill="#061330" stroke="${z}" stroke-width="4"/>`:""}${lb(B,"#ffb340")}${lb(S,"#ff7d89")}</svg><div class="cpv"><b${T>=6000?` style="font-size:40px"`:""}>${hm(T)}</b><span>sur ${B/60} h</span></div></div>
+ <div class="cpr" style="--c:${T>B?"#b9c8e4":"#dfe8fa"}">${msg}</div>
+ <div class="cp3"><div style="--c:#c8f526"><small>Normales</small><b>${hm(c.norm)}</b></div><div class="${c.h25?"":"z"}" style="--c:#ffb340"><small>Sup 25 %</small><b>${hm(c.h25)}</b></div><div class="${c.h50?"":"z"}" style="--c:#ff5a6a"><small>Sup 50 %</small><b>${hm(c.h50)}</b></div></div>
+ <p class="cpf">${n===2?(cy.fin?`<span style="color:#3dd598">Définitif</span> · `:`<span style="color:#ffc84a">Provisoire</span> · `):""}${c.nd} jour${c.nd>1?"s":""} · amplitude ${hm(c.tot.amp)} · pauses ${hm(c.tot.pz)}</p></div>`}
 function hSum(c){const t=c.tot,cy=c.cy,two=cy.n===2,a=+pc(c.norm,c),b=+pc(c.h25,c),d=+pc(c.h50,c),br=brutSem(c);
- return `<div class="rgc glass"><div class="rg"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(110,160,255,.14)" stroke-width="11"/>${ringArc(56,0,a,"url(#rgg)")}${ringArc(56,a,b,"#ffb340")}${ringArc(56,a+b,d,"#ff5a6a")}<defs><linearGradient id="rgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0ff62"/><stop offset="1" stop-color="#9fd414"/></linearGradient></defs></svg><div class="rgv"><b>${hm(two?cy.tte:t.tte)}</b><span>${two?"sur 15 jours":"cette semaine"}</span></div></div>
- <div class="rgl"><div style="--c:#3dd598"><i>✓</i><span>Normales</span><b>${hm(c.norm)}</b></div><div style="--c:#ffb340"><i>+</i><span>Sup 25 %</span><b>${hm(c.h25)}</b></div><div style="--c:#ff5a6a"><i>+</i><span>Sup 50 %</span><b>${hm(c.h50)}</b></div><div class="tsup"><span>Total sup</span><b>${hm(c.hs)}</b></div></div>
- <p class="rgs">${c.nd} jour${c.nd>1?"s":""} travaillé${c.nd>1?"s":""} · amplitude ${hm(t.amp)} · pauses ${hm(t.pz)}${t.bo?` (dont ${hm(t.bo)} ajoutées pour journées sans pause)`:""}${two?`<br><em style="color:${cy.fin?"#3dd598":"#ffc84a"}">Semaine ${cy.pos}/2 du cycle · ${cy.fin?"heures sup définitives":"provisoire, régularisé la semaine prochaine"}</em>`:""}</p></div>
+ return `${cptH(c)}
  <div class="tri"><div style="--rgb:90,170,255"><span class="ico">${svgI("food")}</span><span><small>Repas</small><b>${c.pr}</b></span></div><div style="--rgb:255,179,64"><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span><small>Paniers</small><b>${eur(c.pr*PRIME)}</b></span></div>${br==null?`<button class="tri-b" data-tab="m" style="--rgb:61,213,152"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><small>Brut estimé</small><b class="sm">Mon taux ›</b></span></button>`:`<div style="--rgb:61,213,152"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><small>Brut estimé</small><b>${Math.round(br)} €</b></span></div>`}</div>
  <div class="gyro g${gz(c)}"><span class="gi">${svgI("siren")}</span><span>${gPhrase(c)}</span></div>`}
 function brutMois(mc,ttl){const T=ttl?`Brut estimé · ${ttl.toLowerCase()}`:"Brut estimé du mois";const th=HC.th;if(!th)return `<section class="panel glass bm"><h2>${T}</h2><p class="how">Indique ton taux horaire dans <button class="lnk" data-tab="m">Plus</button> pour voir ton brut estimé.</p></section>`;
