@@ -473,6 +473,18 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .top.mini .bar{padding-top:3px;padding-bottom:5px}.top.mini .brand b{font-size:25px}.top.mini .brand small{max-height:0;max-width:0;margin:0 auto!important;margin:0;opacity:0}.top.mini .brand .dau{width:42px}.top.mini .brand>.sol{width:42px}.top.mini .tr{display:none}
 @media(prefers-reduced-motion:reduce){.plnext.on .psi{animation:none;color:#fff;background:rgba(255,138,61,.55)}.top .bar,.brand b,.brand .dau,.brand>.sol,.brand small{transition:none}}
 @media print{body{padding-top:0!important}}
+/* planning : travail bien bleu, repos effacé */
+.pld.sT{background:linear-gradient(180deg,#3b86dd,#1f559f)!important;border-color:#5ba4f5!important;color:#fff!important}
+.pld.sR{background:transparent!important;border-color:rgba(110,160,255,.13)!important;color:#7c8fb0!important}
+.pld.sS{background:linear-gradient(180deg,#2a35e8,#141a86)!important;border-color:#9fe8ff!important;box-shadow:0 0 14px -1px #3d5bff}
+.pld.sC{background:linear-gradient(180deg,#2fae7d,#1a7050)!important;border-color:#57d6a4!important;color:#fff!important}
+@media(max-width:360px){.mcd b{font-size:8.6px!important}.mcd{padding:3px!important}}
+/* stats : une seule couleur, plus la journée est longue plus elle est claire */
+.mcd,.mcd.we{background:transparent;border-color:rgba(110,160,255,.12)}
+.mcd.l1,.mleg .l1{background:#0c3350;border-color:#17506f}.mcd.l2,.mleg .l2{background:#0f5a78;border-color:#1c7c9c}.mcd.l3,.mleg .l3{background:#128fae;border-color:#25b3d1}.mcd.l4,.mleg .l4{background:#22e4f2;border-color:#8ff6ff}
+.mcd.l4 span,.mcd.l4 b,.mcd.l4 .mmo{color:#04203a!important}.mcd.l3 .mmo,.mcd.l2 .mmo,.mcd.l1 .mmo{color:#dbe9ff}
+.mleg{justify-content:space-between;gap:6px;font-size:11.5px}.mleg span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.bml div:nth-child(1){--k:#c8f526}
 </style>
 </head>
 <body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><span class="sph">Touchez pour passer</span></div>
@@ -566,11 +578,11 @@ function hPer(mc,P){const a=ymd(P.s),b=ymd(P.e),td=ymd(new Date()),D={};
  const hs=mc.h25+mc.h50,p25=hs?mc.h25*100/hs:0,moy=mc.days?Math.round(mc.tte/mc.days):0;
  return `<div class="mhd"><div><span class="lbl">Total de la période</span><b class="mtot">${hm(mc.tte)}</b><small>effectives sur ${mc.days} jour${mc.days>1?"s":""}${mc.days?` · moyenne ${hm(moy)} / jour`:""}</small></div></div>
  <div class="mcal"><div class="mwd">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="mgrid">${cells}</div>
- <div class="mleg"><span>Moins</span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>Plus de 11 h</span></div></div>
+ <div class="mleg"><span><i class="l1"></i>≤ 8 h</span><span><i class="l2"></i>8 à 10 h</span><span><i class="l3"></i>10 à 11 h</span><span><i class="l4"></i>&gt; 11 h</span></div></div>
  <div class="mst">
-  <div class="ms" style="--c:#00e5ff"><small>Heures sup</small><b>${hm(hs)}</b><div class="msb"><i style="width:${p25}%;background:#ffc84a"></i><i style="width:${hs?100-p25:0}%;background:#ff5a5f"></i></div><span class="sup2"><i><em style="color:#ffc84a">●</em> 25 % ${hm(mc.h25)}</i><i><em style="color:#ff5a5f">●</em> 50 % ${hm(mc.h50)}</i></span></div>
-  <div class="ms" style="--c:#3dd598"><small>Primes repas</small><b>${mc.pr}</b><span>≈ ${(mc.pr*PRIME).toFixed(2).replace(".",",")} €</span><span>à ${String(PRIME).replace(".",",")} € la prime</span></div>
-  <div class="ms dimf" style="--c:#ff8a3d"><small>Dimanches et jours fériés</small><b>${mc.df}</b><span>≈ ${(mc.df*23.9).toFixed(2).replace(".",",")} €</span><span>à 23,90 € par jour, sans cumul dimanche et férié</span></div>
+  <div class="ms" style="--c:#22e4f2"><small>Heures sup</small><b>${hm(hs)}</b><div class="msb"><i style="width:${p25}%;background:#ffb340"></i><i style="width:${hs?100-p25:0}%;background:#ff5a6a"></i></div><span class="sup2"><i><em style="color:#ffb340">●</em> 25 % ${hm(mc.h25)}</i><i><em style="color:#ff5a6a">●</em> 50 % ${hm(mc.h50)}</i></span></div>
+  <div class="ms" style="--c:#5aaaff"><small>Primes repas</small><b>${mc.pr}</b><span>≈ ${(mc.pr*PRIME).toFixed(2).replace(".",",")} €</span><span>à ${String(PRIME).replace(".",",")} € la prime</span></div>
+  <div class="ms dimf" style="--c:#ff7ab6"><small>Dimanches et jours fériés</small><b>${mc.df}</b><span>≈ ${(mc.df*23.9).toFixed(2).replace(".",",")} €</span><span>à 23,90 € par jour, sans cumul dimanche et férié</span></div>
  </div>
  <label class="p6"><input type="checkbox" data-p6="${a}"${P.n===6?" checked":""}> Cette période dure 6 semaines <small>(2 fois par an, pour rattraper le décalage)</small></label>
  <p class="how">Heures sup : celles des ${HC.cyc===2?"cycles de 2 semaines":"semaines"} qui se terminent dans la période. Touche un jour pour ouvrir sa semaine.</p>`}
@@ -615,7 +627,7 @@ function statsRender(){if(!V.w)V.w=ymd(monday(new Date()));const n=isoW(D12(V.w)
  <h2 class="sec-t">Mes semaines</h2>
  <section class="mon" id="mon"><div class="mtop"><div><small><span class="hrt" id="mhrt">${svgI("heart")}</span>H / SEM · S${n}</small><div class="rd" id="mrd"></div></div><span class="alm" id="malm"></span></div>
  <div class="mfig"><svg id="ecg" aria-label="Tracé des heures de chaque semaine"></svg></div>
- <div class="mfoot"><div class="leg"><span><i style="background:#3dd598"></i>pas de sup</span><span><i style="background:#ffc84a"></i>sup 25 %</span><span><i style="background:#ff5a5f"></i>sup 50 %</span></div><span>Touche une semaine pour l'ouvrir</span></div></section>
+ <div class="mfoot"><div class="leg"><span><i style="background:#3dd598"></i>pas de sup</span><span><i style="background:#ffb340"></i>sup 25 %</span><span><i style="background:#ff5a6a"></i>sup 50 %</span></div><span>Touche une semaine pour l'ouvrir</span></div></section>
  <details class="trph glass" id="trph">${trophySum()}</details>
 `}
 function ringArc(r,from,len,col){const C=2*Math.PI*r;return len>0?`<circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*len/100).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-C*from/100).toFixed(1)}" transform="rotate(-90 66 66)"/>`:""}
@@ -653,7 +665,7 @@ function hSum(c){const t=c.tot,cy=c.cy,two=cy.n===2,a=+pc(c.norm,c),b=+pc(c.h25,
  <div class="gyro g${gz(c)}"><span class="gi">${svgI("siren")}</span><span>${gPhrase(c)}</span></div>`}
 function brutMois(mc,ttl){const T=ttl?`Brut estimé · ${ttl.toLowerCase()}`:"Brut estimé du mois";const th=HC.th;if(!th)return `<section class="panel glass bm"><h2>${T}</h2><p class="how">Indique ton taux horaire dans <button class="lnk" data-tab="m">Plus</button> pour voir ton brut estimé.</p></section>`;
  const mens=HC.base*52/12,b0=mens*th,b25=mc.h25*th*1.25/60,b50=mc.h50*th*1.5/60,bd=mc.df*23.9,tot=b0+b25+b50+bd,L=(a,b)=>`<div><span>${a}</span><b>${eur(b)}</b></div>`;
- return `<section class="panel glass bm"><h2>${T}</h2><b class="bmt">${eur(tot)}</b><div class="bmb" aria-hidden="true">${[[b0,"#3dd598"],[b25,"#ffb340"],[b50,"#ff5a6a"],[bd,"#ff7ab6"]].filter(x=>x[0]>0).map(x=>`<i style="flex:${x[0].toFixed(1)};--c:${x[1]}"></i>`).join("")}</div><div class="bml">${L(`Base ${mens.toFixed(2).replace(".",",")} h × ${String(th).replace(".",",")} €`,b0)}${L(`Sup 25 % · ${hm(mc.h25)}`,b25)}${L(`Sup 50 % · ${hm(mc.h50)}`,b50)}${L(`Dimanches et fériés · ${mc.df}`,bd)}</div><p class="how">Les primes repas (${eur(mc.pr*PRIME)}) viennent en plus, sans charges. Estimation indicative : vérifie avec ta fiche de paie.</p></section>`}
+ return `<section class="panel glass bm"><h2>${T}</h2><b class="bmt">${eur(tot)}</b><div class="bmb" aria-hidden="true">${[[b0,"#c8f526"],[b25,"#ffb340"],[b50,"#ff5a6a"],[bd,"#ff7ab6"]].filter(x=>x[0]>0).map(x=>`<i style="flex:${x[0].toFixed(1)};--c:${x[1]}"></i>`).join("")}</div><div class="bml">${L(`Base ${mens.toFixed(2).replace(".",",")} h × ${String(th).replace(".",",")} €`,b0)}${L(`Sup 25 % · ${hm(mc.h25)}`,b25)}${L(`Sup 50 % · ${hm(mc.h50)}`,b50)}${L(`Dimanches et fériés · ${mc.df}`,bd)}</div><p class="how">Les primes repas (${eur(mc.pr*PRIME)}) viennent en plus, sans charges. Estimation indicative : vérifie avec ta fiche de paie.</p></section>`}
 const PRIME=9.69;
 function monthDays(y,mo){const r={};for(const k in H){const m=D12(k),c=weekCalc(k);c.ds.forEach((dc,i)=>{const d=addD(m,i);if(d.getFullYear()===y&&d.getMonth()===mo&&dc.amp)r[d.getDate()]={t:dc.tte,k}})}return r}
 function hMonth(mc,mo,y){const D=monthDays(y,mo),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7,td=new Date(),isM=td.getFullYear()===y&&td.getMonth()===mo;
@@ -664,11 +676,11 @@ function hMonth(mc,mo,y){const D=monthDays(y,mo),n=new Date(y,mo+1,0).getDate(),
  const hs=mc.h25+mc.h50,p25=hs?mc.h25*100/hs:0,moy=mc.days?Math.round(mc.tte/mc.days):0;
  return `<div class="mhd"><div><span class="lbl">Total du mois</span><b class="mtot">${hm(mc.tte)}</b><small>effectives sur ${mc.days} jour${mc.days>1?"s":""}${mc.days?` · moyenne ${hm(moy)} / jour`:""}</small></div></div>
  <div class="mcal"><div class="mwd">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="mgrid">${cells}</div>
- <div class="mleg"><span>Moins</span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>Plus de 11 h</span></div></div>
+ <div class="mleg"><span><i class="l1"></i>≤ 8 h</span><span><i class="l2"></i>8 à 10 h</span><span><i class="l3"></i>10 à 11 h</span><span><i class="l4"></i>&gt; 11 h</span></div></div>
  <div class="mst">
-  <div class="ms" style="--c:#00e5ff"><small>Heures sup</small><b>${hm(hs)}</b><div class="msb"><i style="width:${p25}%;background:#ffc84a"></i><i style="width:${hs?100-p25:0}%;background:#ff5a5f"></i></div><span class="sup2"><i><em style="color:#ffc84a">●</em> 25 % ${hm(mc.h25)}</i><i><em style="color:#ff5a5f">●</em> 50 % ${hm(mc.h50)}</i></span></div>
-  <div class="ms" style="--c:#3dd598"><small>Primes repas</small><b>${mc.pr}</b><span>≈ ${(mc.pr*PRIME).toFixed(2).replace(".",",")} €</span><span>à ${String(PRIME).replace(".",",")} € la prime</span></div>
-  <div class="ms dimf" style="--c:#ff8a3d"><small>Dimanches et jours fériés</small><b>${mc.df}</b><span>≈ ${(mc.df*23.9).toFixed(2).replace(".",",")} €</span><span>à 23,90 € par jour, sans cumul dimanche et férié</span></div>
+  <div class="ms" style="--c:#22e4f2"><small>Heures sup</small><b>${hm(hs)}</b><div class="msb"><i style="width:${p25}%;background:#ffb340"></i><i style="width:${hs?100-p25:0}%;background:#ff5a6a"></i></div><span class="sup2"><i><em style="color:#ffb340">●</em> 25 % ${hm(mc.h25)}</i><i><em style="color:#ff5a6a">●</em> 50 % ${hm(mc.h50)}</i></span></div>
+  <div class="ms" style="--c:#5aaaff"><small>Primes repas</small><b>${mc.pr}</b><span>≈ ${(mc.pr*PRIME).toFixed(2).replace(".",",")} €</span><span>à ${String(PRIME).replace(".",",")} € la prime</span></div>
+  <div class="ms dimf" style="--c:#ff7ab6"><small>Dimanches et jours fériés</small><b>${mc.df}</b><span>≈ ${(mc.df*23.9).toFixed(2).replace(".",",")} €</span><span>à 23,90 € par jour, sans cumul dimanche et férié</span></div>
  </div>
  <p class="how">Heures sup : celles des ${HC.cyc===2?"cycles de 2 semaines":"semaines"} qui se terminent en ${MOIS[mo]}. Touche un jour pour ouvrir sa semaine.</p>`}
 const pc=(v,c)=>{const mx=Math.max(c.cy.tte,HC.base*60*c.cy.n);return mx?(v*100/mx).toFixed(2):0};
@@ -742,7 +754,7 @@ function gPhrase(c){const t=c.tot.tte,b=HC.base*60*c.cy.n,k=V.w||"";
  return pick(GP.sous,k)}
 
 /* ---------- scope des semaines ---------- */
-const ZC=["#5d6b85","#3dd598","#ffc84a","#ff5a5f"];
+const ZC=["#5d6b85","#3dd598","#ffb340","#ff5a6a"];
 let SRO=null,SRAF=null,SIO=null;
 function scopeWeeks(){return Object.keys(H).filter(x=>weekRaw(x).tot.tte>0).sort().slice(-8).map(x=>{const c=weekCalc(x);return {k:x,n:isoW(D12(x)),m:c.tot.tte,z:gz(c),hs:c.hs}})}
 function scopeInit(){const s=$("#ecg");if(!s)return;const c=weekCalc(V.w),z=gz(c);
