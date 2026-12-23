@@ -357,6 +357,46 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 /* en-tête centré */
 .brand small{color:#22e4f2!important;text-shadow:none!important;font-weight:600}
 .top .bar{justify-content:center;position:relative}.top .gear{display:none}.top .tr{position:absolute;right:12px;top:50%;transform:translateY(-50%)}.brand{justify-content:center;align-items:center}.brand>span{align-items:center;text-align:center}.brand .dau{width:78px;margin:0}.brand>.sol{margin:0!important;width:60px;height:60px}
+/* ===== saisie rapide et journée compacte ===== */
+.hrow input.tin{height:46px;border-radius:12px;border:1px solid var(--gbd);background:rgba(3,11,31,.55);color:var(--ink);font:700 17px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;padding:0 4px;width:100%;min-width:0}
+.hrow input.tin::placeholder{color:#5f7398;font-weight:500}
+.hrow.main input.tin{height:56px;font-size:23px}
+.hrow input.tin.ret{border-color:#22e4f2;color:#22e4f2}
+.hrow input.tin.bad{border-color:var(--ko);box-shadow:0 0 0 3px rgba(255,115,115,.18)}
+.hday summary{row-gap:9px}
+.tl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;margin-left:-20px;font:600 12.5px Inter;color:#c9d8f2;font-variant-numeric:tabular-nums}
+.tl:empty{display:none}
+.tlb{position:relative;height:8px;border-radius:8px;background:rgba(110,160,255,.12);overflow:hidden}
+.tlb i{position:absolute;top:0;bottom:0;background:var(--c)}
+.tlb i.sv{border-radius:8px}
+.tlb i.pa{box-shadow:0 0 0 1.5px #06132e}
+.tlb i.bo{background:repeating-linear-gradient(135deg,#22e4f2 0 3px,rgba(34,228,242,.25) 3px 6px)}
+.hday[open] .tlb{height:14px}
+.plp{font:600 12px Inter;color:color-mix(in srgb,var(--c) 70%,#fff);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.hrow.main{grid-template-columns:repeat(2,minmax(0,1fr)) 44px!important}
+.hrow.main .hx{height:56px}
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hrow label.ck,.ck.nsk{height:46px!important;min-height:0!important;flex-wrap:nowrap!important;padding:0 10px;border-radius:12px;border:1px solid var(--gbd);background:rgba(255,255,255,.03);font-size:13.5px!important;color:#c9d8f2!important;white-space:nowrap}
+.hrow label.ck:has(input:checked){border-color:#ff7ab6;background:rgba(255,122,182,.12);color:#fff!important}.hrow label.nsk:has(input:checked){border-color:#22e4f2;background:rgba(34,228,242,.10)}
+.ck input{accent-color:#ff7ab6;flex:none;margin:0}.ck.nsk input{accent-color:#22e4f2}
+.nsh{grid-column:1/-1;margin:0;font-size:12.5px;color:#22e4f2}
+.hrow.pz{display:block;padding:10px 12px 12px;border-left-width:4px}
+.pzh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.pzh b{font:700 14.5px Inter;color:var(--pc)}.pzh small{font-size:12px;color:var(--mu);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pzh em{font:700 14px Inter;font-style:normal;color:#fff;font-variant-numeric:tabular-nums}
+.pzh .hx{width:36px;height:36px;margin:-6px -4px -6px 0;align-self:center;border:0;background:none}
+.pzr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 144px;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);height:46px;border-radius:12px;border:1px solid var(--gbd);overflow:hidden;background:rgba(3,11,31,.55)}
+.seg button{border:0;background:none;color:var(--mu);font:700 12.5px Inter;padding:0}.seg button+button{border-left:1px solid var(--gbd)}
+.seg button.on{background:var(--pc);color:#06132e}
+.padd{display:flex;flex-wrap:wrap;gap:8px}
+.padd button{flex:1 1 auto;height:44px;padding:0 10px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--pc) 55%,transparent);background:color-mix(in srgb,var(--pc) 7%,transparent);color:var(--pc);font:600 13.5px Inter;white-space:nowrap}
+.h3{flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hres .h3>span{display:flex;flex-direction:column;border-radius:12px;padding:8px 10px;background:rgba(110,160,255,.07);border:1px solid var(--gbd);font-size:12px}
+.hres .h3 b{font:700 18px Inter;color:#fff!important}.hres .h3 .ef{border-color:rgba(34,228,242,.45);background:rgba(34,228,242,.08)}.hres .h3 .ef b{color:#22e4f2!important}
+.hday button:focus-visible,.hday summary:focus-visible{outline:2px solid #c8f526;outline-offset:2px}
+@media all{.hrow .cks label.ck{grid-column:auto!important}}
+.hday summary::before{top:25px!important}
+.pzh{align-items:center}.pzh .hx{align-self:center;margin:-8px -6px -8px 0}
+@media(max-width:389px){.pzr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 122px;gap:6px}.hrow input.tin{padding:0;font-size:16px}.hrow.pz{padding:10px}}
 </style>
 </head>
 <body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><span class="sph">Touchez pour passer</span></div>
@@ -485,8 +525,8 @@ function plusRender(){if(!V.w)V.w=ymd(monday(new Date()));app.innerHTML=`<h2 cla
  <label>Un lundi qui ouvre un cycle de 15 jours<input type="date" value="${HC.anc||"2026-11-23"}" data-hanc></label>
  <label>Pause repas prise à l'extérieur (EXT)<select data-hrext><option value="0"${HC.rext?"":" selected"}>Déduite comme les autres pauses</option><option value="1"${HC.rext?" selected":""}>Non déduite (comptée en travail)</option></select></label><label>Vidéo d'ouverture<select data-hintro><option value="jour"${introM()==="jour"?" selected":""}>Une fois par jour</option><option value="toujours"${introM()==="toujours"?" selected":""}>À chaque ouverture</option><option value="jamais"${introM()==="jamais"?" selected":""}>Jamais</option></select></label><label>Pause retirée au maximum par jour (min)<input type="number" min="0" max="240" step="5" value="${HC.pmax==null?60:HC.pmax}" data-hc="pmax"></label><label>Temps ajouté pour une journée sans pause (min)<input type="number" min="0" max="120" step="5" value="${HC.npm}" data-hc="npm"></label></div>
  <p class="how">Par défaut, sur 2 semaines (quatorzaine) : au-delà de 70 h sur le cycle, les 16 premières heures sup sont à 25 % (8 par semaine) et le reste à 50 %. La 1re semaine est provisoire, la 2e donne le résultat définitif. L'option « Chaque semaine » compte au-delà de 35 h, semaine par semaine.<br>Prime repas : chaque jour travaillé, sauf pause repas d'au moins 1 h prise à l'agence (ENT).<br>Journée sans pause : coche la case du jour. L'appli ajoute ${HC.npm} min en fin de service et tu notes toi-même ta pause de contrôle, aux heures que tu veux. Le temps effectif reste égal à ta vraie amplitude. Les autres jours, les pauses saisies sont déduites, dans la limite de ${HC.pmax==null?60:HC.pmax} min par jour.<br>Pause repas : elle est déduite du temps de travail, où qu'elle soit prise (ENT, DOM ou EXT), sauf si tu changes le réglage pour EXT.</p></details>
- <section class="panel glass"><h2>Sauvegarde</h2><p class="how">Tes heures restent sur ce téléphone, dans ce navigateur. Rien n'est envoyé sur internet. Pour changer de téléphone ou par sécurité, exporte un fichier de sauvegarde de temps en temps.</p>
- <div class="row"><button class="btn" data-hexp>Exporter mes heures</button><button class="btn" data-himp>Importer une sauvegarde</button><button class="btn dng" data-hclear>Vider la semaine n° ${isoW(D12(V.w))}</button></div></section>
+ <section class="panel glass"><h2>Sauvegarde</h2><p class="how">Tes heures et ton planning restent sur ce téléphone, dans ce navigateur. Rien n'est envoyé sur internet. Pour changer de téléphone ou par sécurité, exporte un fichier de sauvegarde de temps en temps.</p>
+ <div class="row"><button class="btn" data-hexp>Exporter mes données</button><button class="btn" data-himp>Importer une sauvegarde</button><button class="btn dng" data-hclear>Vider la semaine n° ${isoW(D12(V.w))}</button></div></section>
 
  <p class="foot">Outil indicatif : vérifie toujours avec ta fiche de paie.</p>`}
 function statsRender(){if(!V.w)V.w=ymd(monday(new Date()));const n=isoW(D12(V.w));let nav,body;
@@ -532,26 +572,39 @@ function hMonth(mc,mo,y){const D=monthDays(y,mo),n=new Date(y,mo+1,0).getDate(),
  </div>
  <p class="how">Heures sup : celles des ${HC.cyc===2?"cycles de 2 semaines":"semaines"} qui se terminent en ${MOIS[mo]}. Touche un jour pour ouvrir sa semaine.</p>`}
 const pc=(v,c)=>{const mx=Math.max(c.cy.tte,HC.base*60*c.cy.n);return mx?(v*100/mx).toFixed(2):0};
-const ti=(i,f,v)=>`<input type="time" value="${v||""}" data-h="${i}|${f}">`;
-const lieu=(i,k,v)=>`<select data-h="${i}|${k}.2"><option value="">Lieu</option>${["ENT","DOM","EXT"].map(x=>`<option${v===x?" selected":""}>${x}</option>`).join("")}</select>`;
-function hDay(o,i,dc,m,today){const d=addD(m,i);
- return `<details class="hday glass${o.f?" fer":""}${dc.amp?" has":""}${ymd(d)===today?" today":""}" id="hd${i}"><summary><span class="dn"><b>${DAYS7[i]}</b><small>${frD(d)}${o.f?" · férié":""}${ymd(d)===today?" · aujourd'hui":""}</small></span><span class="dt" id="hdt${i}">${dc.amp?hm(dc.tte):"—"}</span>${chev}</summary>
- <div class="hb"><div class="hrow main"><label>Prise de service${ti(i,"s",o.s)}</label><label><span>Fin de service <span class="fer2" id="hfe${i}">${feTxt(dc)}</span></span>${ti(i,"e",dc.bo?dc.fe:o.e).replace("<input ",dc.bo?'<input class="ret" ':"<input ")}</label><button class="hx" data-hx="${i}|s" aria-label="Effacer cette ligne" title="Effacer">${X}</button><div class="cks"><label class="ck"><input type="checkbox" data-h="${i}|f"${o.f?" checked":""}> Jour férié</label><label class="ck nsk"><input type="checkbox" data-h="${i}|ns"${o.ns?" checked":""}> Journée sans pause<small>+${HC.npm} min en fin de service · note ta pause de contrôle</small></label></div></div>
- ${PT.map(([k,n,h])=>{const p=o[k]||[];return `<div class="hrow pz" style="--pc:${({l:"#00e5ff",r:"#3dd598",a:"#b07bff"})[k]}"><span class="pl"><b>${n}</b><small>${h}</small></span><label>Début${ti(i,k+".0",p[0])}</label><label>Fin${ti(i,k+".1",p[1])}</label><label>Lieu${lieu(i,k,p[2])}</label><button class="hx" data-hx="${i}|${k}" aria-label="Effacer cette pause" title="Effacer">${X}</button></div>`}).join("")}
+const ti=(i,f,v,l)=>`<input class="tin" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="--:--" aria-label="${l}" value="${v||""}" data-h="${i}|${f}">`;
+const PC={l:"#00e5ff",r:"#3dd598",a:"#b07bff"};
+/* 730 -> 07:30, 7 -> 07:00, 1815 -> 18:15, 7h30 -> 07:30 ; null si ce n'est pas une heure */
+function pT(v){v=v.trim();if(!v)return "";let m=v.match(/^(\d{1,2})\s*[:hH.,]\s*(\d{0,2})$/),h,n;
+ if(m){h=+m[1];n=m[2]===""?0:+m[2]}else{const g=v.replace(/\D/g,"");if(!g||g!==v)return null;h=+(g.length<3?g:g.slice(0,-2));n=g.length<3?0:+g.slice(-2)}
+ return h>23||n>59?null:pad2(h)+":"+pad2(n)}
+/* l'heure est complète dès que la suite des chiffres ne laisse plus de doute */
+const full=v=>/^\d{4}$/.test(v)||/^\d\d:\d\d$/.test(v)||(/^\d{3}$/.test(v)&&+v.slice(0,2)>23);
+const seg=(i,k,v)=>`<div class="seg" role="group" aria-label="Lieu">${["ENT","DOM","EXT"].map(x=>`<button type="button" class="${v===x?"on":""}" aria-pressed="${v===x}" data-lieu="${i}|${k}|${x}">${x}</button>`).join("")}</div>`;
+const pzD=p=>p&&p[0]&&p[1]?span(p[0],p[1])+" min":"";
+function dtTxt(dc,i){if(dc.amp)return hm(dc.tte);const x=planDay(addD(D12(V.w),i)).s;return x&&x!=="T"&&x!=="Q"?`<em class="plp" style="--c:${ST[x][1]};font-style:normal">${ST[x][0]}</em>`:"—"}
+/* frise de la journée : service en bleu, pauses à leur couleur */
+function tlH(o,dc){if(!dc.amp)return "";const s=tm(o.s),e=s+dc.amp,lo=Math.min(300,s),hi=Math.max(1380,e),P=x=>((x-lo)/(hi-lo)*100).toFixed(2),bar=(a,b,c,k)=>`<i class="${k}" style="left:${P(a)}%;width:${(P(b)-P(a)).toFixed(2)}%;--c:${c}"></i>`;
+ return `<span>${o.s}</span><span class="tlb">${bar(s,e,"#4ea8ff","sv")}${PT.map(([k])=>{const p=o[k];if(!p||!p[0]||!p[1])return "";let a=tm(p[0]);if(a<s)a+=1440;const b=a+span(p[0],p[1]);return a<e?bar(a,Math.min(b,e),PC[k],"pa"):""}).join("")}${dc.bo?bar(e-dc.bo,e,"#22e4f2","bo"):""}</span><span>${dc.fe}</span>`}
+function hDay(o,i,dc,m,today){const d=addD(m,i),op=k=>o[k]||(V.px&&V.px[V.w+"|"+i+"|"+k]);
+ return `<details class="hday glass${o.f?" fer":""}${dc.amp?" has":""}${ymd(d)===today?" today":""}" id="hd${i}"><summary><span class="dn"><b>${DAYS7[i]}</b><small>${frD(d).slice(0,5)}${o.f?" · férié":""}${ymd(d)===today?" · aujourd'hui":""}</small></span><span class="dt" id="hdt${i}">${dtTxt(dc,i)}</span>${chev}<span class="tl" id="htl${i}">${tlH(o,dc)}</span></summary>
+ <div class="hb"><div class="hrow main"><label>Prise de service${ti(i,"s",o.s,"Prise de service")}</label><label><span>Fin de service</span>${ti(i,"e",dc.bo?dc.fe:o.e,"Fin de service").replace('class="tin"',dc.bo?'class="tin ret"':'class="tin"')}</label><button class="hx" data-hx="${i}|s" aria-label="Effacer cette ligne" title="Effacer">${X}</button><p class="nsh" id="hfe${i}"${dc.bo?"":" hidden"}>${feTxt(dc)}</p><div class="cks"><label class="ck"><input type="checkbox" data-h="${i}|f"${o.f?" checked":""}> Jour férié</label><label class="ck nsk"><input type="checkbox" data-h="${i}|ns"${o.ns?" checked":""}> Sans pause</label></div></div>
+ ${PT.map(([k,n,h])=>{if(!op(k))return "";const p=o[k]||[];return `<div class="hrow pz" style="--pc:${PC[k]}"><div class="pzh"><b>${n}</b><small>mini ${h.split(" minimum")[0]}</small><em id="hpd${i}${k}">${pzD(p)}</em><button class="hx" data-hx="${i}|${k}" aria-label="Effacer cette pause" title="Effacer">${X}</button></div><div class="pzr">${ti(i,k+".0",p[0],n+", début")}${ti(i,k+".1",p[1],n+", fin")}${seg(i,k,p[2])}</div></div>`}).join("")}
+ ${PT.every(([k])=>op(k))?"":`<div class="padd">${PT.map(([k,n])=>op(k)?"":`<button type="button" data-padd="${i}|${k}" style="--pc:${PC[k]}">+ ${n}</button>`).join("")}</div>`}
  <div class="hres" id="hr${i}">${hRes(dc)}</div></div></details>`}
-const feTxt=dc=>dc.bo&&dc.fe?`+${dc.bo} min · réelle ${dc.er.replace(":","h")}`:"";
+const feTxt=dc=>dc.bo&&dc.fe?`+${dc.bo} min · fin réelle ${dc.er.replace(":","h")} · note ta pause de contrôle`:"";
 /* la case Fin affiche l'heure retenue ; pendant la saisie, elle repasse à l'heure réelle */
 function feSync(i,dc){const el=document.querySelector(`[data-h="${i}|e"]`);if(!el||document.activeElement===el)return;el.value=dc.bo?dc.fe:dc.er;el.classList.toggle("ret",!!dc.bo)}
 document.addEventListener("focusin",e=>{const el=e.target;if(el.matches&&el.matches('[data-h$="|e"]')){const o=wk(V.w).d[+el.dataset.h.split("|")[0]];el.value=o.e||"";el.classList.remove("ret")}});
 document.addEventListener("focusout",e=>{const el=e.target;if(el.matches&&el.matches('[data-h$="|e"]')){const i=+el.dataset.h.split("|")[0];setTimeout(()=>feSync(i,dayCalc(wk(V.w).d[i],i)),0)}});
-function hRes(dc){return `<span>Amplitude${dc.bo?" retenue":""} <b>${hm(dc.amp)}</b></span><span>Pauses <b>${hm(dc.pz)}</b>${dc.pzr>dc.pz?` <small>(${hm(dc.pzr)} notées, ${hm(dc.pz)} max retirée)</small>`:""}</span>${dc.rx?`<span class="prk">Repas à l'extérieur non déduit (${dc.rx} min)</span>`:""}${dc.bo?`<span class="prk">Journée sans pause : +${dc.bo} min · fin retenue ${dc.fe.replace(":","h")}</span>`:""}<span>Effectif <b>${hm(dc.tte)}</b></span>${dc.amp?`<span class="${dc.pr?"prk":""}">${dc.pr?"Prime repas ✓":"Pas de prime repas (1 h à l'agence)"}</span>`:""}${dc.w.map(w=>`<em>${w}</em>`).join("")}`}
+function hRes(dc){if(!dc.amp)return `<span>Tape 730 pour 07:30</span>`;return `<div class="h3"><span>Amplitude<b>${hm(dc.amp)}</b></span><span>Pauses<b>${hm(dc.pz)}</b></span><span class="ef">Effectif<b>${hm(dc.tte)}</b></span></div>${dc.pzr>dc.pz?`<span>${hm(dc.pzr)} notées, ${hm(dc.pz)} max retirée</span>`:""}${dc.rx?`<span class="prk">Repas à l'extérieur non déduit (${dc.rx} min)</span>`:""}<span class="${dc.pr?"prk":""}">${dc.pr?"Prime repas ✓":"Pas de prime repas (1 h à l'agence)"}</span>${dc.w.map(w=>`<em>${w}</em>`).join("")}`}
 function hSheet(k,c){const W=wk(k),m=D12(k),T=x=>(x||"").replace(":","h");const P=(p)=>p&&p[0]?`${T(p[0])}<br>${T(p[1])}<small>${p[2]||""}</small>`:"";
  return `<table><colgroup><col style="width:10.5%"><col style="width:10.5%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11.5%"><col style="width:11%"><col style="width:12.5%"></colgroup>
  <thead><tr class="grp"><th></th><th colspan="2" class="g">Service</th><th colspan="3" class="g">Pauses</th><th colspan="3" class="g">Total</th></tr>
  <tr><th>Jour</th><th class="g">Prise</th><th>Fin</th><th class="g">Légale</th><th>Repas</th><th>Autre</th><th class="g">Ampl.</th><th>Pauses</th><th>Effectif</th></tr></thead><tbody>
  ${W.d.map((o,i)=>{const dc=c.ds[i];return `<tr${o.f?' class="fer"':""}><td><b>${DAYS7[i].slice(0,3)}.</b><small>${frD(addD(m,i)).slice(0,5)}</small></td><td class="g">${T(o.s)}</td><td>${dc.bo?`${T(dc.fe)}<small>réel<br>${T(o.e)}</small>`:T(o.e)}</td><td class="g">${P(o.l)}</td><td>${P(o.r)}</td><td>${P(o.a)}</td><td class="g">${dc.amp?hm(dc.amp):""}</td><td>${dc.amp?hm(dc.pz):""}</td><td><b>${dc.amp?hm(dc.tte):""}</b></td></tr>`}).join("")}
  <tr class="tot"><td colspan="6">Total semaine</td><td class="g">${hm(c.tot.amp)}</td><td>${hm(c.tot.pz)}</td><td><b>${hm(c.tot.tte)}</b></td></tr></tbody></table>`}
-function hRefresh(){const k=V.w,c=weekCalc(k),q=id=>document.getElementById(id);setTimeout(()=>{scopeInit();trophyCheck()},0);if(q("hsum"))q("hsum").innerHTML=hSum(c);if(q("hsheet"))q("hsheet").innerHTML=hSheet(k,c);if(q("hmo")&&V.sm&&HC.pp!=="4s")q("hmo").innerHTML=hMonth(monthCalc(V.sm[0],V.sm[1]),V.sm[1],V.sm[0]);if(q("hdt0"))c.ds.forEach((dc,i)=>{$("#hdt"+i).textContent=dc.amp?hm(dc.tte):"—";q("hd"+i).classList.toggle("has",!!dc.amp);$("#hr"+i).innerHTML=hRes(dc);$("#hfe"+i).textContent=feTxt(dc);feSync(i,dc)})}
+function hRefresh(){const k=V.w,c=weekCalc(k),q=id=>document.getElementById(id);setTimeout(()=>{scopeInit();trophyCheck()},0);if(q("hsum"))q("hsum").innerHTML=hSum(c);if(q("hsheet"))q("hsheet").innerHTML=hSheet(k,c);if(q("hmo")&&V.sm&&HC.pp!=="4s")q("hmo").innerHTML=hMonth(monthCalc(V.sm[0],V.sm[1]),V.sm[1],V.sm[0]);if(q("hdt0"))c.ds.forEach((dc,i)=>{const o=wk(k).d[i];$("#hdt"+i).innerHTML=dtTxt(dc,i);$("#htl"+i).innerHTML=tlH(o,dc);PT.forEach(([p])=>{const x=q("hpd"+i+p);if(x)x.textContent=pzD(o[p])});q("hd"+i).classList.toggle("has",!!dc.amp);$("#hr"+i).innerHTML=hRes(dc);$("#hfe"+i).textContent=feTxt(dc);$("#hfe"+i).hidden=!dc.bo;feSync(i,dc)})}
 function rerender(){const op=new Set([...document.querySelectorAll(".hday[open]")].map(d=>d.id));const y=window.scrollY;render();op.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});window.scrollTo(0,y)}
 
 
@@ -684,7 +737,19 @@ function planSheet(k){const el=$("#plsheet"),d=D12(k),pd=planDay(d);
  el.innerHTML=`<div class="plbox"><b>${DAYS7[(d.getDay()+6)%7]} ${frD(d)}</b><span class="how">${ferie(d)?`<b style="color:#ff9cc8">${ferie(d)} (férié)</b><br>`:""}Actuellement : ${(ST[pd.s]||["Non défini"])[0]}${pd.ov?" (modifié)":""}</span><div class="plopts">${["T","R","G","S","C","M"].map(x=>`<button class="chip2${pd.s===x?" on":""}" data-pset="${k}|${x}" style="--c:${ST[x][1]}">${ST[x][0]}</button>`).join("")}</div>${(()=>{const w=cyc(d),i=(d.getDay()+6)%7;return w===1&&(i===1||i===2)&&(PL.tw[ymd(monday(d))]||pd.ov)?`<button class="btn" data-pq="${k}">? Mardi ou mercredi pas décidé</button>`:""})()}${pd.ov?`<button class="btn" data-pset="${k}|">Revenir au cycle normal</button>`:""}<button class="btn" data-pclose>Fermer</button></div>`;el.hidden=false}
 
 /* ---------- saisie ---------- */
-function hInput(e){const el=e.target;
+function tSave(el,v){const[i,f]=el.dataset.h.split("|"),o=wk(V.w).d[+i];el.classList.remove("bad");
+ if(f.includes(".")){const[k,j]=f.split(".");o[k]=o[k]||["","",""];o[k][+j]=v;if(!o[k][0]&&!o[k][1]&&!o[k][2])delete o[k]}else if(v)o[f]=v;else delete o[f];
+ saveH();hRefresh()}
+const tOld=el=>{const[i,f]=el.dataset.h.split("|"),o=wk(V.w).d[+i],[k,j]=f.split(".");return (j==null?o[k]:(o[k]||[])[+j])||""};
+/* en quittant la case : on range l'heure, ou on remet l'ancienne si elle n'existe pas */
+function tEnd(el){const v=pT(el.value),old=tOld(el);if(v===null){toast("Heure non reconnue : "+el.value);el.value=old;el.classList.remove("bad");return}el.value=v;if(v!==old)tSave(el,v)}
+document.addEventListener("focusout",e=>{if(e.target.matches&&e.target.matches(".tin"))tEnd(e.target)},true);
+document.addEventListener("focusin",e=>{const el=e.target;if(el.matches&&el.matches(".tin"))setTimeout(()=>{if(document.activeElement===el)el.select()},0)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".tin"))e.target.blur()});
+document.addEventListener("input",e=>{const el=e.target;if(!el.matches(".tin"))return;el.classList.remove("bad");if(/^delete/.test(e.inputType||"")||!full(el.value))return;
+ const v=pT(el.value);if(v===null){el.classList.add("bad");return}el.value=v;tSave(el,v);
+ const[i,f]=el.dataset.h.split("|"),nx=f==="s"?"e":f.endsWith(".0")?f.slice(0,-1)+"1":"",n=nx&&document.querySelector(`[data-h="${i}|${nx}"]`);if(n&&!n.value)n.focus();else if(!nx)el.blur()});
+function hInput(e){const el=e.target;if(el.matches(".tin"))return;
  if(el.matches("[data-hcy]")){HC.cyc=+el.value;L.set("hcfg",HC);rerender();return}
  if(el.matches("[data-hintro]")){L.set("intro",el.value);if(el.value!=="jour")L.set("introD","");toast(el.value==="jamais"?"Vidéo d'ouverture désactivée":"Réglage enregistré");return}
  if(el.matches("[data-hrext]")){HC.rext=+el.value;L.set("hcfg",HC);rerender();return}
@@ -701,7 +766,6 @@ function hInput(e){const el=e.target;
  else{if(el.value)o[f]=el.value;else delete o[f]}
  saveH();hRefresh()}
 document.addEventListener("change",hInput);
-document.addEventListener("input",e=>{if(e.target.type==="time")hInput(e)});
 
 /* ---------- impression ---------- */
 function hPrint(){const k=V.w,m=D12(k),c=weekCalc(k),W=wk(k);const T=x=>(x||"").replace(":","h"),P=p=>p&&p[0]?`<td>${T(p[0])}</td><td>${T(p[1])}</td><td>${p[2]||""}</td>`:"<td></td><td></td><td></td>";
@@ -717,13 +781,18 @@ function hPrint(){const k=V.w,m=D12(k),c=weekCalc(k),W=wk(k);const T=x=>(x||"").
  document.body.classList.add("printhr");window.print();setTimeout(()=>document.body.classList.remove("printhr"),800)}
 
 /* ---------- sauvegarde fichier ---------- */
-function exportData(){const data={app:"ambulheure",v:1,date:new Date().toISOString(),hrs:H,hcfg:HC};
+function exportData(){const data={app:"ambulheure",v:1,date:new Date().toISOString(),hrs:H,hcfg:HC,plan:PL};
  const b=new Blob([JSON.stringify(data,null,1)],{type:"application/json"}),a=document.createElement("a");
  a.href=URL.createObjectURL(b);a.download="ambulheure-"+ymd(new Date())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast("Sauvegarde téléchargée")}
 $("#impf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  try{const d=JSON.parse(await f.text());if(!d||typeof d.hrs!=="object")throw 0;
   let n=0;for(const k in d.hrs){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&d.hrs[k]&&Array.isArray(d.hrs[k].d)){H[k]=d.hrs[k];n++}}
-  if(d.hcfg&&typeof d.hcfg==="object")HC=Object.assign(HC,d.hcfg);saveH();L.set("hcfg",HC);render();toast(n+" semaine"+(n>1?"s":"")+" importée"+(n>1?"s":""))}
+  if(d.hcfg&&typeof d.hcfg==="object")HC=Object.assign(HC,d.hcfg);
+  /* planning : on complète celui du téléphone (les anciennes sauvegardes n'en ont pas) */
+  const pl=d.plan;if(pl&&typeof pl==="object"){const dk=/^\d{4}-\d{2}-\d{2}$/;if(dk.test(pl.anc))PL.anc=pl.anc;
+   for(const k in pl.ov||{})if(dk.test(k)&&"TRGCSMF".includes(pl.ov[k])&&pl.ov[k])PL.ov[k]=pl.ov[k];
+   for(const k in pl.tw||{})if(dk.test(k)&&["mar","mer"].includes(pl.tw[k]))PL.tw[k]=pl.tw[k];savePL()}
+  saveH();L.set("hcfg",HC);render();toast(n+" semaine"+(n>1?"s":"")+" importée"+(n>1?"s":""))}
  catch(err){toast("Ce fichier n'est pas une sauvegarde Ambul'heure")}});
 
 /* ---------- clics ---------- */
@@ -741,7 +810,9 @@ document.addEventListener("click",e=>{const t=e.target;
  const w=t.closest("[data-hw]");if(w){V.w=ymd(addD(D12(V.w),7*+w.dataset.hw));render();return}
  if(t.closest("[data-hnow]")){V.w=null;render();return}
  const g=t.closest("[data-hgo]");if(g){V.w=g.dataset.hgo;V.tab="h";render();window.scrollTo(0,0);return}
- const hx=t.closest("[data-hx]");if(hx){const[i,k]=hx.dataset.hx.split("|"),o=wk(V.w).d[+i];if(k==="s"){delete o.s;delete o.e}else delete o[k];saveH();rerender();return}
+ const pa=t.closest("[data-padd]");if(pa){const[i,k]=pa.dataset.padd.split("|");(V.px=V.px||{})[V.w+"|"+i+"|"+k]=1;rerender();const n=document.querySelector(`[data-h="${i}|${k}.0"]`);if(n)n.focus({preventScroll:true});return}
+ const li=t.closest("[data-lieu]");if(li){const[i,k,x]=li.dataset.lieu.split("|"),o=wk(V.w).d[+i];o[k]=o[k]||["","",""];o[k][2]=o[k][2]===x?"":x;const v=o[k][2];if(!o[k][0]&&!o[k][1]&&!v)delete o[k];li.parentNode.querySelectorAll("button").forEach(b=>{const on=b.textContent===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});saveH();hRefresh();return}
+ const hx=t.closest("[data-hx]");if(hx){const[i,k]=hx.dataset.hx.split("|"),o=wk(V.w).d[+i];if(V.px)delete V.px[V.w+"|"+i+"|"+k];if(k==="s"){delete o.s;delete o.e}else delete o[k];saveH();rerender();return}
  if(t.closest("[data-hprint]")){hPrint();return}
  if(t.closest("[data-hexp]")){exportData();return}
  if(t.closest("[data-himp]")){$("#impf").click();return}
