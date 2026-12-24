@@ -517,6 +517,26 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media(max-width:360px){.wbh,.wb{grid-template-columns:repeat(7,minmax(0,1fr)) 48px;gap:3px}.wbs b{font-size:16px}.wbs{font-size:10px}.wb button{font-size:9.5px}}
 @media(max-width:340px){.wbh,.wb{grid-template-columns:repeat(7,minmax(0,1fr)) 42px;gap:2px}.wbs b{font-size:14.5px}.wbt i{font-size:8.8px;letter-spacing:-.03em}.wb button{font-size:8.8px}}
 </style>
+<style>
+/* paniers repas : un panier coché en vert sur chaque jour qui donne la prime */
+.hday summary{grid-template-columns:minmax(0,1fr) auto auto auto}
+.pnj{display:block;height:28px;margin:-3px 0}.pnj:empty{height:0;margin:0 0 0 -12px}
+.pn{display:block;position:relative;width:30px;height:28px}.pn>svg{width:26px;height:26px;display:block}
+.pn.no{opacity:.38;filter:grayscale(1)}
+.pn .ok,.wbp svg{border-radius:50%;background:#3dd598;fill:none;stroke:#04231a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pn .ok{position:absolute;right:-1px;bottom:-1px;width:15px;height:15px;box-shadow:0 0 0 2px #0a1c40,0 0 8px rgba(61,213,152,.7)}
+.pnc{border-radius:15px;background:var(--card);border:1px solid var(--gbd);padding:11px 12px 10px;margin-bottom:10px}
+.pnc p{display:flex;justify-content:space-between;margin:0 0 9px;font:600 13px Inter,system-ui,sans-serif;color:var(--mu)}.pnc p b{color:#3dd598}
+.pnc>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pnc>div>span{display:grid;justify-items:center;gap:5px;font:600 11px Inter,system-ui,sans-serif;color:var(--mu)}
+.pnc .vd{width:26px;height:26px;margin:1px 0;border-radius:50%;border:1.5px dashed rgba(147,165,196,.4);box-sizing:border-box}
+.wbt{position:relative}.wbp{position:absolute;left:0;right:0;bottom:4px}.wbp svg{width:15px;height:15px;display:block;margin:auto}
+.pop .pn>svg{animation:pnb .6s cubic-bezier(.3,1.6,.5,1)}.pop .ok{animation:pnk .45s .3s cubic-bezier(.3,1.8,.5,1) backwards}
+@keyframes pnb{0%{transform:translateY(-16px) rotate(-14deg);opacity:0}60%{transform:translateY(2px) rotate(6deg)}100%{transform:none}}
+@keyframes pnk{0%{transform:scale(0)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.pop *{animation:none!important}}
+@media(max-width:360px){.hday summary{column-gap:8px}.pnj:empty{margin-left:-8px}}
+</style>
 </head>
 <body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><div class="spov"><div class="gyb" style="--gx:20%;--gy:75.3%;--gd:4.15s"></div><div class="ociel"><span class="odau" style="animation-delay:5.45s"><img src="chouette.png" alt="" style="animation-delay:5.45s"></span><div class="ot"><div class="li"><i class="ga" style="animation-delay:4.95s">Ambul'</i><i class="fl" style="animation-delay:5.07s">heure</i></div><div class="pp" style="animation-delay:5.37s"></div><small style="animation-delay:5.57s">Gestion du temps &amp; planning</small></div></div></div><span class="sph">Touchez pour passer</span></div>
 <script>
@@ -606,8 +626,8 @@ function perCalc(P){let tte=0,days=0,pr=0,h25=0,h50=0,df=0;const a=ymd(P.s),b=ym
  return {tte,days,pr,h25,h50,df}}
 /* a et b : premier et dernier jour affichés ; le total est toujours celui de la semaine entière */
 function wkBars(st,n,a,b){const td=ymd(new Date()),R=[];let mx=720;
- for(let w=0;w<n;w++){const m=addD(st,7*w),k=ymd(m),c=H[k]?weekCalc(k):null,ds=[];for(let i=0;i<7;i++){const d=addD(m,i),t=c&&c.ds[i].amp?c.ds[i].tte:0;mx=Math.max(mx,t);ds.push([d,ymd(d),t])}R.push([k,c?c.tot.tte:0,ds])}
- return `<div class="wbh">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div>`+R.map(([k,tot,ds],w)=>`<div class="wb">${ds.map(([d,y,t],i)=>`<button type="button" class="${y===td?"tdy":""}${y<a||y>b?" hors":""}"${t?` data-hgo="${k}" aria-label="${DAYS7[i]} ${frD(d).slice(0,5)} : ${hm(t)}"`:" disabled"}><span class="wbt">${t?`<i style="height:${(t/mx*100).toFixed(1)}%">${Math.floor(t/60)}h${t%60?pad2(t%60):""}</i>`:""}</span>${d.getDate()===1||(!w&&!i)?d.getDate()+"/"+(d.getMonth()+1):d.getDate()}</button>`).join("")}<div class="wbs">${tot?`<b>${hm(tot)}</b>semaine`:""}</div></div>`).join("")}
+ for(let w=0;w<n;w++){const m=addD(st,7*w),k=ymd(m),c=H[k]?weekCalc(k):null,ds=[];for(let i=0;i<7;i++){const d=addD(m,i),t=c&&c.ds[i].amp?c.ds[i].tte:0;mx=Math.max(mx,t);ds.push([d,ymd(d),t,c&&c.ds[i].pr])}R.push([k,c?c.tot.tte:0,ds])}
+ return `<div class="wbh">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div>`+R.map(([k,tot,ds],w)=>`<div class="wb">${ds.map(([d,y,t,pr],i)=>`<button type="button" class="${y===td?"tdy":""}${y<a||y>b?" hors":""}"${t?` data-hgo="${k}" aria-label="${DAYS7[i]} ${frD(d).slice(0,5)} : ${hm(t)}${pr?", panier repas":""}"`:" disabled"}><span class="wbt">${t?`<i style="height:${(t/mx*100).toFixed(1)}%">${Math.floor(t/60)}h${t%60?pad2(t%60):""}</i>${pr?`<span class="wbp"${t/mx*58<37?` style="bottom:${Math.max(19,t/mx*58)+3}px"`:""}>${OKV}</span>`:""}`:""}</span>${d.getDate()===1||(!w&&!i)?d.getDate()+"/"+(d.getMonth()+1):d.getDate()}</button>`).join("")}<div class="wbs">${tot?`<b>${hm(tot)}</b>semaine`:""}</div></div>`).join("")}
 function hPer(mc,P){const a=ymd(P.s),b=ymd(P.e),td=ymd(new Date()),D={};
  for(const k in H){const m=D12(k),c=weekCalc(k);c.ds.forEach((dc,i)=>{const d=ymd(addD(m,i));if(d>=a&&d<=b&&dc.amp)D[d]={t:dc.tte,k}})}
  const hs=mc.h25+mc.h50,p25=hs?mc.h25*100/hs:0,moy=mc.days?Math.round(mc.tte/mc.days):0;
@@ -725,10 +745,13 @@ const seg=(i,k,v)=>`<div class="seg" role="group" aria-label="Lieu">${["ENT","DO
 const pzD=p=>p&&p[0]&&p[1]?span(p[0],p[1])+" min":"";
 function dtTxt(dc,i){if(dc.amp)return hm(dc.tte);const x=planDay(addD(D12(V.w),i)).s;return x&&x!=="T"&&x!=="Q"?`<em class="plp" style="--c:${ST[x][1]};font-style:normal">${ST[x][0]}</em>`:"—"}
 /* frise de la journée : service en bleu, pauses à leur couleur */
+const OKV='<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3.5 3.5L17 9"/></svg>';
+const pnH=dc=>!dc.amp?"":`<span class="pn${dc.pr?"":" no"}" role="img" aria-label="${dc.pr?"Panier repas gagné":"Pas de panier repas"}" title="${dc.pr?"Panier repas gagné":"Pas de panier repas"}"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5.5 12C5.5 1.5 20.5 1.5 20.5 12" fill="none" stroke="#c98a45" stroke-width="2.2"/><path d="M4 12h18l-2 10.2a2 2 0 0 1-2 1.6H8a2 2 0 0 1-2-1.6z" fill="#e0a55c"/><path d="M5 16.2h16M5.8 20h14.4M10 13v10.5M16 13v10.5" stroke="#a86c2e" stroke-width="1.3"/><rect x="2.8" y="10.4" width="20.4" height="3.6" rx="1.8" fill="#f2c27e"/></svg>${dc.pr?OKV:""}</span>`;
+const pnCard=c=>`<div class="pnc"><p><span>Mes paniers</span><b>${c.pr} gagné${c.pr>1?"s":""}</b></p><div>${c.ds.map((x,i)=>`<span>${pnH(x)||'<i class="vd"></i>'}${"LMMJVSD"[i]}</span>`).join("")}</div></div>`;
 function tlH(o,dc){if(!dc.amp)return "";const s=tm(o.s),e=s+dc.amp,lo=Math.min(300,s),hi=Math.max(1380,e),P=x=>((x-lo)/(hi-lo)*100).toFixed(2),bar=(a,b,c,k)=>`<i class="${k}" style="left:${P(a)}%;width:${(P(b)-P(a)).toFixed(2)}%;--c:${c}"></i>`;
  return `<span>${o.s}</span><span class="tlb">${bar(s,e,"#4ea8ff","sv")}${PT.map(([k])=>{const p=o[k];if(!p||!p[0]||!p[1])return "";let a=tm(p[0]);if(a<s)a+=1440;const b=a+span(p[0],p[1]);return a<e?bar(a,Math.min(b,e),PC[k],"pa"):""}).join("")}${dc.bo?bar(e-dc.bo,e,"#22e4f2","bo"):""}</span><span>${dc.fe}</span>`}
 function hDay(o,i,dc,m,today){const d=addD(m,i),op=k=>o[k]||(V.px&&V.px[V.w+"|"+i+"|"+k]);
- return `<details class="hday glass${o.f?" fer":""}${dc.amp?" has":""}${ymd(d)===today?" today":""}" id="hd${i}"><summary><span class="dn"><b>${DAYS7[i]}</b><small>${frD(d).slice(0,5)}${o.f?" · férié":""}${ymd(d)===today?" · aujourd'hui":""}</small></span><span class="dt" id="hdt${i}">${dtTxt(dc,i)}</span>${chev}<span class="tl" id="htl${i}">${tlH(o,dc)}</span></summary>
+ return `<details class="hday glass${o.f?" fer":""}${dc.amp?" has":""}${ymd(d)===today?" today":""}" id="hd${i}"><summary><span class="dn"><b>${DAYS7[i]}</b><small>${frD(d).slice(0,5)}${o.f?" · férié":""}${ymd(d)===today?" · aujourd'hui":""}</small></span><span class="dt" id="hdt${i}">${dtTxt(dc,i)}</span><span class="pnj" id="hpn${i}">${pnH(dc)}</span>${chev}<span class="tl" id="htl${i}">${tlH(o,dc)}</span></summary>
  <div class="hb"><div class="hrow main"><label>Prise de service${ti(i,"s",o.s,"Prise de service")}</label><label><span>Fin de service</span>${ti(i,"e",dc.bo?dc.fe:o.e,"Fin de service").replace('class="tin"',dc.bo?'class="tin ret"':'class="tin"')}</label><button class="hx" data-hx="${i}|s" aria-label="Effacer cette ligne" title="Effacer">${X}</button><p class="nsh" id="hfe${i}"${dc.bo?"":" hidden"}>${feTxt(dc)}</p><div class="cks"><label class="ck"><input type="checkbox" data-h="${i}|f"${o.f?" checked":""}> Jour férié</label><label class="ck nsk"><input type="checkbox" data-h="${i}|ns"${o.ns?" checked":""}> Sans pause</label></div></div>
  ${PT.map(([k,n,h])=>{if(!op(k))return "";const p=o[k]||[];return `<div class="hrow pz" style="--pc:${PC[k]}"><div class="pzh"><b>${n}</b><small>mini ${h.split(" minimum")[0]}</small><em id="hpd${i}${k}">${pzD(p)}</em><button class="hx" data-hx="${i}|${k}" aria-label="Effacer cette pause" title="Effacer">${X}</button></div><div class="pzr">${ti(i,k+".0",p[0],n+", début")}${ti(i,k+".1",p[1],n+", fin")}${seg(i,k,p[2])}</div></div>`}).join("")}
  ${PT.every(([k])=>op(k))?"":`<div class="padd">${PT.map(([k,n])=>op(k)?"":`<button type="button" data-padd="${i}|${k}" style="--pc:${PC[k]}">+ ${n}</button>`).join("")}</div>`}
@@ -745,7 +768,7 @@ function hSheet(k,c){const W=wk(k),m=D12(k),T=x=>(x||"").replace(":","h");const 
  <tr><th>Jour</th><th class="g">Prise</th><th>Fin</th><th class="g">Légale</th><th>Repas</th><th>Autre</th><th class="g">Ampl.</th><th>Pauses</th><th>Effectif</th></tr></thead><tbody>
  ${W.d.map((o,i)=>{const dc=c.ds[i];return `<tr${o.f?' class="fer"':""}><td><b>${DAYS7[i].slice(0,3)}.</b><small>${frD(addD(m,i)).slice(0,5)}</small></td><td class="g">${T(o.s)}</td><td>${dc.bo?`${T(dc.fe)}<small>réel<br>${T(o.e)}</small>`:T(o.e)}</td><td class="g">${P(o.l)}</td><td>${P(o.r)}</td><td>${P(o.a)}</td><td class="g">${dc.amp?hm(dc.amp):""}</td><td>${dc.amp?hm(dc.pz):""}</td><td><b>${dc.amp?hm(dc.tte):""}</b></td></tr>`}).join("")}
  <tr class="tot"><td colspan="6">Total semaine</td><td class="g">${hm(c.tot.amp)}</td><td>${hm(c.tot.pz)}</td><td><b>${hm(c.tot.tte)}</b></td></tr></tbody></table>`}
-function hRefresh(){const k=V.w,c=weekCalc(k),q=id=>document.getElementById(id);setTimeout(()=>{scopeInit();trophyCheck()},0);if(q("hsum")){q("hsum").innerHTML=hSum(c);cptGo()}if(q("hsheet"))q("hsheet").innerHTML=hSheet(k,c);if(q("hmo")&&V.sm&&HC.pp!=="4s")q("hmo").innerHTML=hMonth(monthCalc(V.sm[0],V.sm[1]),V.sm[1],V.sm[0]);if(q("hdt0"))c.ds.forEach((dc,i)=>{const o=wk(k).d[i];$("#hdt"+i).innerHTML=dtTxt(dc,i);$("#htl"+i).innerHTML=tlH(o,dc);PT.forEach(([p])=>{const x=q("hpd"+i+p);if(x)x.textContent=pzD(o[p])});q("hd"+i).classList.toggle("has",!!dc.amp);$("#hr"+i).innerHTML=hRes(dc);$("#hfe"+i).textContent=feTxt(dc);$("#hfe"+i).hidden=!dc.bo;feSync(i,dc)})}
+function hRefresh(){const k=V.w,c=weekCalc(k),q=id=>document.getElementById(id);setTimeout(()=>{scopeInit();trophyCheck()},0);if(q("hsum")){q("hsum").innerHTML=hSum(c);cptGo()}if(q("hsheet"))q("hsheet").innerHTML=hSheet(k,c);if(q("hmo")&&V.sm&&HC.pp!=="4s")q("hmo").innerHTML=hMonth(monthCalc(V.sm[0],V.sm[1]),V.sm[1],V.sm[0]);if(q("hdt0"))c.ds.forEach((dc,i)=>{const o=wk(k).d[i];$("#hdt"+i).innerHTML=dtTxt(dc,i);$("#htl"+i).innerHTML=tlH(o,dc);{const e=$("#hpn"+i),n=pnH(dc),was=!!e.querySelector(".ok");if(!!dc.pr!==was||!!dc.amp!==!!e.firstChild){e.innerHTML=n;e.classList.toggle("pop",dc.pr&&!was)}}PT.forEach(([p])=>{const x=q("hpd"+i+p);if(x)x.textContent=pzD(o[p])});q("hd"+i).classList.toggle("has",!!dc.amp);$("#hr"+i).innerHTML=hRes(dc);$("#hfe"+i).textContent=feTxt(dc);$("#hfe"+i).hidden=!dc.bo;feSync(i,dc)})}
 function rerender(){const op=new Set([...document.querySelectorAll(".hday[open]")].map(d=>d.id));const y=window.scrollY;render();op.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});window.scrollTo(0,y)}
 
 
