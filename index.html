@@ -504,6 +504,18 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 /* version ambulance : titre dans le ciel */
 .ociel{position:absolute;left:0;right:0;top:21%;display:flex;flex-direction:column;align-items:center}.ociel .odau{width:112px;margin-bottom:6px}
 #splash:not(.go) .spov *,#splash:not(.go) .spov *::before{animation:none!important}#splash:not(.go) .spov{opacity:0}.spov{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+/* stats : une ligne par semaine, une barre par jour, total à droite */
+.wbh,.wb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 56px;gap:4px}
+.wbh span{text-align:center;font:600 11px Inter,system-ui,sans-serif;color:var(--mu);padding-bottom:7px}
+.wb{align-items:end;padding:9px 0 7px;border-top:1px solid rgba(110,160,255,.13)}
+.wb button{display:block;width:100%;min-width:0;padding:0;border:0;background:none;color:#93a5c4;font:600 10.5px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+.wb button:not(:disabled){cursor:pointer;color:#dbe6fa}.wb button:not(:disabled):active{transform:scale(.95)}.wb button:focus-visible{outline:2px solid #c8f526;outline-offset:2px;border-radius:8px}
+.wbt{display:flex;align-items:flex-end;height:58px;margin-bottom:4px;border-radius:7px;background:rgba(110,160,255,.06);overflow:hidden}
+.wbt i{display:block;width:100%;min-height:19px;box-sizing:border-box;border-top:2.5px solid #22e4f2;border-radius:7px;background:linear-gradient(180deg,#117d9f,#0a4569);font:600 clamp(9.5px,3vw,12px)/1 Compteur,Inter,system-ui,sans-serif;letter-spacing:-.02em;font-style:normal;color:#fff;padding-top:4px;white-space:nowrap}
+.wb .tdy .wbt{box-shadow:0 0 0 2px var(--neo)}.wb .hors{opacity:.4}
+.wbs{align-self:center;text-align:right;font:500 11px/1.3 Inter,system-ui,sans-serif;color:var(--mu)}.wbs b{display:block;font:600 19px/1.1 Compteur,Inter,system-ui,sans-serif;color:#c8f526}
+@media(max-width:360px){.wbh,.wb{grid-template-columns:repeat(7,minmax(0,1fr)) 48px;gap:3px}.wbs b{font-size:16px}.wbs{font-size:10px}.wb button{font-size:9.5px}}
+@media(max-width:340px){.wbh,.wb{grid-template-columns:repeat(7,minmax(0,1fr)) 42px;gap:2px}.wbs b{font-size:14.5px}.wbt i{font-size:8.8px;letter-spacing:-.03em}.wb button{font-size:8.8px}}
 </style>
 </head>
 <body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><div class="spov"><div class="gyb" style="--gx:20%;--gy:75.3%;--gd:4.15s"></div><div class="ociel"><span class="odau" style="animation-delay:5.45s"><img src="chouette.png" alt="" style="animation-delay:5.45s"></span><div class="ot"><div class="li"><i class="ga" style="animation-delay:4.95s">Ambul'</i><i class="fl" style="animation-delay:5.07s">heure</i></div><div class="pp" style="animation-delay:5.37s"></div><small style="animation-delay:5.57s">Gestion du temps &amp; planning</small></div></div></div><span class="sph">Touchez pour passer</span></div>
@@ -592,15 +604,15 @@ function perCalc(P){let tte=0,days=0,pr=0,h25=0,h50=0,df=0;const a=ymd(P.s),b=ym
   c.ds.forEach((dc,i)=>{const d=ymd(addD(m,i));if(d>=a&&d<=b&&dc.amp){tte+=dc.tte;days++;if(dc.pr)pr++;const o=(H[k].d||[])[i]||{};if(i===6||o.f)df++}});
   const ce=ymd(c.cy.end);if(c.cy.fin&&ce>=a&&ce<=b){h25+=c.h25;h50+=c.h50}}
  return {tte,days,pr,h25,h50,df}}
+/* a et b : premier et dernier jour affichés ; le total est toujours celui de la semaine entière */
+function wkBars(st,n,a,b){const td=ymd(new Date()),R=[];let mx=720;
+ for(let w=0;w<n;w++){const m=addD(st,7*w),k=ymd(m),c=H[k]?weekCalc(k):null,ds=[];for(let i=0;i<7;i++){const d=addD(m,i),t=c&&c.ds[i].amp?c.ds[i].tte:0;mx=Math.max(mx,t);ds.push([d,ymd(d),t])}R.push([k,c?c.tot.tte:0,ds])}
+ return `<div class="wbh">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div>`+R.map(([k,tot,ds],w)=>`<div class="wb">${ds.map(([d,y,t],i)=>`<button type="button" class="${y===td?"tdy":""}${y<a||y>b?" hors":""}"${t?` data-hgo="${k}" aria-label="${DAYS7[i]} ${frD(d).slice(0,5)} : ${hm(t)}"`:" disabled"}><span class="wbt">${t?`<i style="height:${(t/mx*100).toFixed(1)}%">${Math.floor(t/60)}h${t%60?pad2(t%60):""}</i>`:""}</span>${d.getDate()===1||(!w&&!i)?d.getDate()+"/"+(d.getMonth()+1):d.getDate()}</button>`).join("")}<div class="wbs">${tot?`<b>${hm(tot)}</b>semaine`:""}</div></div>`).join("")}
 function hPer(mc,P){const a=ymd(P.s),b=ymd(P.e),td=ymd(new Date()),D={};
  for(const k in H){const m=D12(k),c=weekCalc(k);c.ds.forEach((dc,i)=>{const d=ymd(addD(m,i));if(d>=a&&d<=b&&dc.amp)D[d]={t:dc.tte,k}})}
- const lvl=t=>!t?0:t<=8*60?1:t<=10*60?2:t<=11*60?3:4;let cells="";
- for(let i=0;i<P.n*7;i++){const dd=addD(P.s,i),k=ymd(dd),x=D[k],L=lvl(x&&x.t),we=i%7>=5,nm=dd.getDate()===1||i===0;
-  cells+=`<button class="mcd l${L}${we?" we":""}${k===td?" tdy":""}"${x?` data-hgo="${x.k}"`:" disabled"}><span>${dd.getDate()}${nm?`<em class="mmo">${["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][dd.getMonth()]}</em>`:""}</span>${x?`<b>${Math.floor(x.t/60)}h${x.t%60?String(x.t%60).padStart(2,"0"):""}</b>`:""}</button>`}
  const hs=mc.h25+mc.h50,p25=hs?mc.h25*100/hs:0,moy=mc.days?Math.round(mc.tte/mc.days):0;
  return `<div class="mhd"><div><span class="lbl">Total de la période</span><b class="mtot">${hm(mc.tte)}</b><small>effectives sur ${mc.days} jour${mc.days>1?"s":""}${mc.days?` · moyenne ${hm(moy)} / jour`:""}</small></div></div>
- <div class="mcal"><div class="mwd">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="mgrid">${cells}</div>
- <div class="mleg"><span><i class="l1"></i>≤ 8 h</span><span><i class="l2"></i>8 à 10 h</span><span><i class="l3"></i>10 à 11 h</span><span><i class="l4"></i>&gt; 11 h</span></div></div>
+ <div class="mcal">${wkBars(P.s,P.n,a,b)}</div>
  <div class="mst">
   <div class="ms" style="--c:#22e4f2"><small>Heures sup</small><b>${hm(hs)}</b><div class="msb"><i style="width:${p25}%;background:#ffb340"></i><i style="width:${hs?100-p25:0}%;background:#ff5a6a"></i></div><span class="sup2"><i><em style="color:#ffb340">●</em> 25 % ${hm(mc.h25)}</i><i><em style="color:#ff5a6a">●</em> 50 % ${hm(mc.h50)}</i></span></div>
   <div class="ms" style="--c:#5aaaff"><small>Primes repas</small><b>${mc.pr}</b><span>≈ ${(mc.pr*PRIME).toFixed(2).replace(".",",")} €</span><span>à ${String(PRIME).replace(".",",")} € la prime</span></div>
@@ -691,14 +703,9 @@ function brutMois(mc,ttl){const T=ttl?`Brut estimé · ${ttl.toLowerCase()}`:"Br
 const PRIME=9.69;
 function monthDays(y,mo){const r={};for(const k in H){const m=D12(k),c=weekCalc(k);c.ds.forEach((dc,i)=>{const d=addD(m,i);if(d.getFullYear()===y&&d.getMonth()===mo&&dc.amp)r[d.getDate()]={t:dc.tte,k}})}return r}
 function hMonth(mc,mo,y){const D=monthDays(y,mo),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7,td=new Date(),isM=td.getFullYear()===y&&td.getMonth()===mo;
- const lvl=t=>!t?0:t<=8*60?1:t<=10*60?2:t<=11*60?3:4;
- let cells="";for(let i=0;i<off;i++)cells+=`<i class="mc0"></i>`;
- for(let d=1;d<=n;d++){const x=D[d],L=lvl(x&&x.t),we=(off+d-1)%7>=5;
-  cells+=`<button class="mcd l${L}${we?" we":""}${isM&&td.getDate()===d?" tdy":""}"${x?` data-hgo="${x.k}" title="${d} ${MOIS[mo]} : ${hm(x.t)}"`:" disabled"}><span>${d}</span>${x?`<b>${Math.floor(x.t/60)}h${x.t%60?String(x.t%60).padStart(2,"0"):""}</b>`:""}</button>`}
  const hs=mc.h25+mc.h50,p25=hs?mc.h25*100/hs:0,moy=mc.days?Math.round(mc.tte/mc.days):0;
  return `<div class="mhd"><div><span class="lbl">Total du mois</span><b class="mtot">${hm(mc.tte)}</b><small>effectives sur ${mc.days} jour${mc.days>1?"s":""}${mc.days?` · moyenne ${hm(moy)} / jour`:""}</small></div></div>
- <div class="mcal"><div class="mwd">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="mgrid">${cells}</div>
- <div class="mleg"><span><i class="l1"></i>≤ 8 h</span><span><i class="l2"></i>8 à 10 h</span><span><i class="l3"></i>10 à 11 h</span><span><i class="l4"></i>&gt; 11 h</span></div></div>
+ <div class="mcal">${wkBars(monday(new Date(y,mo,1)),Math.ceil((off+n)/7),ymd(new Date(y,mo,1)),ymd(new Date(y,mo,n)))}</div>
  <div class="mst">
   <div class="ms" style="--c:#22e4f2"><small>Heures sup</small><b>${hm(hs)}</b><div class="msb"><i style="width:${p25}%;background:#ffb340"></i><i style="width:${hs?100-p25:0}%;background:#ff5a6a"></i></div><span class="sup2"><i><em style="color:#ffb340">●</em> 25 % ${hm(mc.h25)}</i><i><em style="color:#ff5a6a">●</em> 50 % ${hm(mc.h50)}</i></span></div>
   <div class="ms" style="--c:#5aaaff"><small>Primes repas</small><b>${mc.pr}</b><span>≈ ${(mc.pr*PRIME).toFixed(2).replace(".",",")} €</span><span>à ${String(PRIME).replace(".",",")} € la prime</span></div>
