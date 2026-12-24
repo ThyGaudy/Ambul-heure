@@ -485,9 +485,28 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .mcd.l4 span,.mcd.l4 b,.mcd.l4 .mmo{color:#04203a!important}.mcd.l3 .mmo,.mcd.l2 .mmo,.mcd.l1 .mmo{color:#dbe9ff}
 .mleg{justify-content:space-between;gap:6px;font-size:11.5px}.mleg span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .bml div:nth-child(1){--k:#c8f526}
+/* chouette de garde */
+.brand .dau{width:clamp(56px,17.6vw,70px)}.top.mini .brand .dau{width:46px}
+/* ===== ouverture ===== */
+.ot{display:flex;flex-direction:column;align-items:center}
+.ot .li{display:flex;font:700 clamp(46px,14.6vw,64px)/1.05 Titre,Inter,system-ui,sans-serif;filter:drop-shadow(0 3px 10px rgba(0,0,0,.55))}
+.ot .li i{font-style:normal;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:0;animation:.55s cubic-bezier(.2,1.25,.4,1) both}
+.ot .ga{background-image:linear-gradient(180deg,#fff 18%,#d5dce6 46%,#8491a6 88%);animation-name:otg!important}.ot .fl{background-image:linear-gradient(180deg,#f7ffd6 16%,#c8f526 48%,#7ba808 90%);animation-name:otd!important}
+@keyframes otg{from{opacity:0;transform:translateX(-46vw)}35%{opacity:1}to{opacity:1;transform:none}}@keyframes otd{from{opacity:0;transform:translateX(46vw)}35%{opacity:1}to{opacity:1;transform:none}}
+.ot .pp{width:min(78vw,340px);height:6px;margin:7px 0 9px;background:linear-gradient(180deg,#aeb5bd 0 3px,#c8f526 3px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);animation:otp .5s ease-out both}@keyframes otp{from{transform:scaleX(0)}}
+.ot small{font:600 clamp(14px,4.1vw,17px) Inter,system-ui,sans-serif;color:#22e4f2;animation:otf .4s ease-out both}@keyframes otf{from{opacity:0;transform:translateY(6px)}}
+.odau{display:block;animation:odau 1.15s cubic-bezier(.3,.1,.35,1) both;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.odau img{display:block;width:100%;animation:ofl .26s ease-in-out infinite alternate;animation-iteration-count:12;transform-origin:50% 60%}
+@keyframes odau{0%{transform:translate(-74vw,-90px) rotate(16deg) scale(.55);opacity:0}15%{opacity:1}60%{transform:translate(-10vw,-46px) rotate(6deg) scale(1.08)}100%{transform:none}}
+@keyframes ofl{from{transform:scaleX(1)}to{transform:scaleX(.66) scaleY(1.05) translateY(3px)}}
+.gyb{position:absolute;inset:0;pointer-events:none;overflow:hidden}.gyb::before{content:"";position:absolute;left:var(--gx,50%);top:var(--gy,38%);width:240vmax;height:240vmax;margin:-120vmax;background:conic-gradient(from 0deg,transparent 0 7%,rgba(61,139,255,.55) 12%,transparent 17% 57%,rgba(61,139,255,.55) 62%,transparent 67%);-webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 18%,transparent 40%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 18%,transparent 40%);opacity:0;animation:gyb 1.7s linear var(--gd,1.55s) both}
+@keyframes gyb{0%{opacity:0;transform:rotate(0)}15%,72%{opacity:1}100%{opacity:0;transform:rotate(400deg)}}
+/* version ambulance : titre dans le ciel */
+.ociel{position:absolute;left:0;right:0;top:21%;display:flex;flex-direction:column;align-items:center}.ociel .odau{width:112px;margin-bottom:6px}
+#splash:not(.go) .ov *,#splash:not(.go) .ov *::before{animation:none!important}#splash:not(.go) .ov{opacity:0}.ov{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 </style>
 </head>
-<body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><span class="sph">Touchez pour passer</span></div>
+<body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><div class="ov"><div class="gyb" style="--gx:20%;--gy:75.3%;--gd:4.15s"></div><div class="ociel"><span class="odau" style="animation-delay:5.45s"><img src="chouette.png" alt="" style="animation-delay:5.45s"></span><div class="ot"><div class="li"><i class="ga" style="animation-delay:4.95s">Ambul'</i><i class="fl" style="animation-delay:5.07s">heure</i></div><div class="pp" style="animation-delay:5.37s"></div><small style="animation-delay:5.57s">Gestion du temps &amp; planning</small></div></div></div><span class="sph">Touchez pour passer</span></div>
 <script>
 /* vidéo d'ouverture : décide tout de suite si elle passe, pour éviter un flash */
 {const g=(k,d)=>{try{const v=localStorage.getItem("mh_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -497,12 +516,15 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  const off=()=>{if(!sp.isConnected)return;sp.classList.add("out");setTimeout(()=>sp.remove(),450)};
  if(mode==="jamais"||rm||(mode==="jour"&&last===today)){sp.remove()}
  else{try{localStorage.setItem("mh_introD",JSON.stringify(today))}catch(e){}
-  v.addEventListener("ended",off);v.addEventListener("error",off);sp.addEventListener("click",off);
+  v.addEventListener("ended",()=>setTimeout(off,1150));v.addEventListener("playing",()=>sp.classList.add("go"));
+  /* la lumière bleue part du toit de l'ambulance, quelle que soit la taille de l'écran */
+  {const W=innerWidth,Hh=innerHeight,k=Math.max(W/720,Hh/1268),g=sp.querySelector(".gyb");g.style.setProperty("--gx",((W-720*k)/2+.256*720*k)+"px");g.style.setProperty("--gy",((Hh-1268*k)/2+.753*1268*k)+"px")}
+  v.addEventListener("error",off);sp.addEventListener("click",off);
   sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "||e.key==="Escape")off()});
   const p=v.play();if(p&&p.catch)p.catch(off);setTimeout(off,10000)}}
 </script>
 <div class="aur" aria-hidden="true"></div>
-<header class="top"><div class="bar"><span class="brand"><img class="dau" src="dauphin.png" alt="" width="84" height="45"><span><b><i>Ambul'</i><em>heure</em></b><small>Gestion du temps &amp; planning</small></span><img class="sol" src="logo-128.png" alt="" width="64" height="64"></span><span class="tr"><button class="tbtn" id="inst" hidden>Installer</button><button class="gear" data-tab="m" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div></header>
+<header class="top"><div class="bar"><span class="brand"><img class="dau" src="chouette.png" alt="" width="84" height="63"><span><b><i>Ambul'</i><em>heure</em></b><small>Gestion du temps &amp; planning</small></span><img class="sol" src="logo-128.png" alt="" width="64" height="64"></span><span class="tr"><button class="tbtn" id="inst" hidden>Installer</button><button class="gear" data-tab="m" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div></header>
 <main id="app"></main>
 <nav class="bnav" id="bnav" aria-label="Sections"></nav>
 <div class="toast" id="toast" role="status"></div>

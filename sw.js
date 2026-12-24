@@ -1,6 +1,6 @@
 // Permet d'ouvrir l'appli sans réseau. Change le numéro de version à chaque mise à jour.
-const CACHE = "ambulheure-v46";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "logo-128.png", "dauphin.png"];
+const CACHE = "ambulheure-v47";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "logo-128.png", "chouette.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
