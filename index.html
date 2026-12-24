@@ -503,10 +503,10 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @keyframes gyb{0%{opacity:0;transform:rotate(0)}15%,72%{opacity:1}100%{opacity:0;transform:rotate(400deg)}}
 /* version ambulance : titre dans le ciel */
 .ociel{position:absolute;left:0;right:0;top:21%;display:flex;flex-direction:column;align-items:center}.ociel .odau{width:112px;margin-bottom:6px}
-#splash:not(.go) .ov *,#splash:not(.go) .ov *::before{animation:none!important}#splash:not(.go) .ov{opacity:0}.ov{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#splash:not(.go) .spov *,#splash:not(.go) .spov *::before{animation:none!important}#splash:not(.go) .spov{opacity:0}.spov{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 </style>
 </head>
-<body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><div class="ov"><div class="gyb" style="--gx:20%;--gy:75.3%;--gd:4.15s"></div><div class="ociel"><span class="odau" style="animation-delay:5.45s"><img src="chouette.png" alt="" style="animation-delay:5.45s"></span><div class="ot"><div class="li"><i class="ga" style="animation-delay:4.95s">Ambul'</i><i class="fl" style="animation-delay:5.07s">heure</i></div><div class="pp" style="animation-delay:5.37s"></div><small style="animation-delay:5.57s">Gestion du temps &amp; planning</small></div></div></div><span class="sph">Touchez pour passer</span></div>
+<body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><div class="spov"><div class="gyb" style="--gx:20%;--gy:75.3%;--gd:4.15s"></div><div class="ociel"><span class="odau" style="animation-delay:5.45s"><img src="chouette.png" alt="" style="animation-delay:5.45s"></span><div class="ot"><div class="li"><i class="ga" style="animation-delay:4.95s">Ambul'</i><i class="fl" style="animation-delay:5.07s">heure</i></div><div class="pp" style="animation-delay:5.37s"></div><small style="animation-delay:5.57s">Gestion du temps &amp; planning</small></div></div></div><span class="sph">Touchez pour passer</span></div>
 <script>
 /* vidéo d'ouverture : décide tout de suite si elle passe, pour éviter un flash */
 {const g=(k,d)=>{try{const v=localStorage.getItem("mh_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
