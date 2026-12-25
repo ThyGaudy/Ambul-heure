@@ -536,6 +536,14 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @keyframes pnk{0%{transform:scale(0)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.pop *{animation:none!important}}
 @media(max-width:360px){.hday summary{column-gap:8px}.pnj:empty{margin-left:-8px}}
+/* stats : la hauteur donne les heures, la couleur donne le type de jour (comme le planning) */
+.wbt{--c:#4ea8ff;position:relative}
+.wbt i{border-top-color:color-mix(in srgb,var(--c) 70%,#fff)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 66%,#061230),color-mix(in srgb,var(--c) 34%,#061230))!important}
+.wbt.v{align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 17%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent)}
+.wbt.v em{font:700 clamp(7.2px,2.25vw,9.4px)/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:-.02em;color:color-mix(in srgb,var(--c) 45%,#fff);white-space:nowrap}
+.wbt.v em svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wb .fe{color:#ff9cc8!important;font-weight:700}
+.wbl{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 0 2px;border-top:1px solid rgba(110,160,255,.13);font:500 12px Inter,system-ui,sans-serif;color:#b9c8e4}.wbl span{display:flex;align-items:center;gap:6px}.wbl i{width:11px;height:11px;border-radius:3px;background:var(--c)}
 </style>
 </head>
 <body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><div class="spov"><div class="gyb" style="--gx:20%;--gy:75.3%;--gd:4.15s"></div><div class="ociel"><span class="odau" style="animation-delay:5.45s"><img src="chouette.png" alt="" style="animation-delay:5.45s"></span><div class="ot"><div class="li"><i class="ga" style="animation-delay:4.95s">Ambul'</i><i class="fl" style="animation-delay:5.07s">heure</i></div><div class="pp" style="animation-delay:5.37s"></div><small style="animation-delay:5.57s">Gestion du temps &amp; planning</small></div></div></div><span class="sph">Touchez pour passer</span></div>
@@ -625,9 +633,11 @@ function perCalc(P){let tte=0,days=0,pr=0,h25=0,h50=0,df=0;const a=ymd(P.s),b=ym
   const ce=ymd(c.cy.end);if(c.cy.fin&&ce>=a&&ce<=b){h25+=c.h25;h50+=c.h50}}
  return {tte,days,pr,h25,h50,df}}
 /* a et b : premier et dernier jour affichés ; le total est toujours celui de la semaine entière */
+/* type de jour : le planning décide ; sans heures, on ne montre que férié, congé, arrêt et gardes */
+function wkTyp(d,t,o){const s=planDay(d).s;if(t)return s==="G"||s==="S"?s:(o&&o.f)||ferie(d)?"F":"T";return s==="F"||s==="C"||s==="M"||s==="G"||s==="S"?s:""}
 function wkBars(st,n,a,b){const td=ymd(new Date()),R=[];let mx=720;
- for(let w=0;w<n;w++){const m=addD(st,7*w),k=ymd(m),c=H[k]?weekCalc(k):null,ds=[];for(let i=0;i<7;i++){const d=addD(m,i),t=c&&c.ds[i].amp?c.ds[i].tte:0;mx=Math.max(mx,t);ds.push([d,ymd(d),t,c&&c.ds[i].pr])}R.push([k,c?c.tot.tte:0,ds])}
- return `<div class="wbh">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div>`+R.map(([k,tot,ds],w)=>`<div class="wb">${ds.map(([d,y,t,pr],i)=>`<button type="button" class="${y===td?"tdy":""}${y<a||y>b?" hors":""}"${t?` data-hgo="${k}" aria-label="${DAYS7[i]} ${frD(d).slice(0,5)} : ${hm(t)}${pr?", panier repas":""}"`:" disabled"}><span class="wbt">${t?`<i style="height:${(t/mx*100).toFixed(1)}%">${Math.floor(t/60)}h${t%60?pad2(t%60):""}</i>${pr?`<span class="wbp"${t/mx*58<37?` style="bottom:${Math.max(19,t/mx*58)+3}px"`:""}>${OKV}</span>`:""}`:""}</span>${d.getDate()===1||(!w&&!i)?d.getDate()+"/"+(d.getMonth()+1):d.getDate()}</button>`).join("")}<div class="wbs">${tot?`<b>${hm(tot)}</b>semaine`:""}</div></div>`).join("")}
+ for(let w=0;w<n;w++){const m=addD(st,7*w),k=ymd(m),c=H[k]?weekCalc(k):null,ds=[];for(let i=0;i<7;i++){const d=addD(m,i),t=c&&c.ds[i].amp?c.ds[i].tte:0;mx=Math.max(mx,t);ds.push([d,ymd(d),t,c&&c.ds[i].pr,wkTyp(d,t,((H[k]||{}).d||[])[i])])}R.push([k,c?c.tot.tte:0,ds])}
+ return `<div class="wbh">${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div>`+R.map(([k,tot,ds],w)=>`<div class="wb">${ds.map(([d,y,t,pr,ty],i)=>`<button type="button" class="${y===td?"tdy":""}${y<a||y>b?" hors":""}${ty==="F"||ferie(d)?" fe":""}"${t?` data-hgo="${k}" aria-label="${DAYS7[i]} ${frD(d).slice(0,5)}, ${ST[ty][0]} : ${hm(t)}${pr?", panier repas":""}"`:" disabled"}><span class="wbt${!t&&ty?" v":""}"${ty?` style="--c:${ST[ty][1]}"`:""}>${!t&&ty?`<em>${ty==="F"?"Férié":ty==="C"?"Congé":ty==="M"?"Arrêt":svgI("siren")}</em>`:""}${t?`<i style="height:${(t/mx*100).toFixed(1)}%">${Math.floor(t/60)}h${t%60?pad2(t%60):""}</i>${pr?`<span class="wbp"${t/mx*58<37?` style="bottom:${Math.max(19,t/mx*58)+3}px"`:""}>${OKV}</span>`:""}`:""}</span>${d.getDate()===1||(!w&&!i)?d.getDate()+"/"+(d.getMonth()+1):d.getDate()}</button>`).join("")}<div class="wbs">${tot?`<b>${hm(tot)}</b>semaine`:""}</div></div>`).join("")+(l=>l.length>1?`<div class="wbl">${l.map(x=>`<span><i style="--c:${ST[x][1]}"></i>${ST[x][0]}</span>`).join("")}</div>`:"")(["T","G","S","F"].filter(x=>R.some(z=>z[2].some(q=>q[4]===x&&q[1]>=a&&q[1]<=b&&(x!=="F"||q[2])))))}
 function hPer(mc,P){const a=ymd(P.s),b=ymd(P.e),td=ymd(new Date()),D={};
  for(const k in H){const m=D12(k),c=weekCalc(k);c.ds.forEach((dc,i)=>{const d=ymd(addD(m,i));if(d>=a&&d<=b&&dc.amp)D[d]={t:dc.tte,k}})}
  const hs=mc.h25+mc.h50,p25=hs?mc.h25*100/hs:0,moy=mc.days?Math.round(mc.tte/mc.days):0;
