@@ -580,6 +580,11 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .plw.w2{background:rgba(195,208,232,.2)}.plw.now{border-color:#c8f526;box-shadow:0 0 12px rgba(200,245,38,.4)}
 .wbs em{font-weight:600;color:#c3d0e8;white-space:nowrap}
 @media(max-width:360px){.plhd,.plgr{grid-template-columns:30px repeat(7,minmax(0,1fr))!important;gap:3px}.wbs em{font-size:9px;letter-spacing:-.03em}.cy2 button b{font-size:16px}}
+.navs{display:flex;align-items:center;gap:6px;margin:0 0 14px}.navs .cy2{flex:1;min-width:0;margin:0}.navs .ib{flex:none;padding:0;display:grid;place-items:center;width:40px;height:52px;border-radius:14px}
+.navs .cy2 button{padding:6px 2px;white-space:nowrap}.navs .cy2 button:not(.on) i{color:#c8f526}
+.cy2 button.vu{background:rgba(34,228,242,.12);border-color:rgba(34,228,242,.6);color:#c5ecf5}.cy2 button.vu b{color:#22e4f2}
+.navr{flex-direction:row!important;justify-content:center;gap:12px!important;margin:-4px 0 14px}.navr button[data-hnow]{margin-top:0!important}
+@media(max-width:360px){.navs{gap:3px}.navs .ib{width:30px;min-width:0}.navs .cy2{gap:2px;padding:3px}.navs .cy2 button{font-size:10.5px;letter-spacing:-.02em}.navs .cy2 button b{font-size:14.5px}}
 </style>
 </head>
 <body><div id="splash" aria-label="Animation d'ouverture, touchez pour passer" role="button" tabindex="0"><video id="splv" src="intro.mp4?v=3" muted playsinline autoplay preload="auto"></video><div class="spov"><div class="gyb" style="--gx:20%;--gy:75.3%;--gd:4.15s"></div><div class="ociel"><span class="odau" style="animation-delay:5.45s"><img src="chouette.png" alt="" style="animation-delay:5.45s"></span><div class="ot"><div class="li"><i class="ga" style="animation-delay:4.95s">Ambul'</i><i class="fl" style="animation-delay:5.07s">heure</i></div><div class="pp" style="animation-delay:5.37s"></div><small style="animation-delay:5.57s">Gestion du temps &amp; planning</small></div></div></div><span class="sph">Touchez pour passer</span></div>
@@ -699,11 +704,13 @@ function render(){tabs();const t=V.tab||"h";if(t==="p"){planRender();return}if(t
 /* le même repère en haut de chaque écran : semaine 1 ou semaine 2 */
 const sN=k=>HC.cyc===2?cyc2(k).pos:0;
 function bandS(){if(HC.cyc!==2)return "";const c=cyc2(ymd(monday(new Date())));return `<div class="cy2" role="group" aria-label="Semaine du cycle en cours">${[0,1].map(i=>{const a=addD(c.st,7*i),on=c.pos===i+1;return `<button type="button" class="${on?"on":""}"${on?' aria-current="date"':""} data-hgo="${ymd(a)}"><b>Semaine ${i+1}</b><span>${dR(a,addD(a,6))}</span>${on?"<i>En ce moment</i>":""}</button>`}).join("")}</div>`}
+function navS(k,cur){const c=cyc2(k),now=ymd(monday(new Date())),ar=(d,l,p)=>`<button class="ib" data-hw="${d}" aria-label="${l}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></button>`;
+ return `<div class="navs">${ar(-1,"Semaine précédente","M15 6l-6 6 6 6")}<div class="cy2" role="group" aria-label="Semaine affichée">${[0,1].map(i=>{const a=addD(c.st,7*i),w=ymd(a),on=w===k,nw=w===now;return `<button type="button" class="${on?(nw?"on":"vu"):""}" aria-pressed="${on}" data-hgo="${w}"><b>Semaine ${i+1}</b><span>${dR(a,addD(a,6))}</span>${nw?"<i>En ce moment</i>":""}</button>`}).join("")}</div>${ar(1,"Semaine suivante","M9 6l6 6-6 6")}</div>${cur?"":`<div class="wt navr"><span>${relW(D12(k))}</span><button data-hnow>Aujourd'hui</button></div>`}`}
 function render0(){const k=V.w||ymd(monday(new Date()));V.w=k;const m=D12(k),W=wk(k),n=isoW(m),c=weekCalc(k),cur=k===ymd(monday(new Date()));
  const mEnd=addD(m,6),mo=mEnd.getMonth(),y=mEnd.getFullYear(),mc=monthCalc(y,mo),today=ymd(new Date());
- app.innerHTML=`${bandS()}<div class="wnav glass"><button class="ib" data-hw="-1" aria-label="Semaine précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+ app.innerHTML=`${HC.cyc===2?navS(k,cur):`<div class="wnav glass"><button class="ib" data-hw="-1" aria-label="Semaine précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
  <div class="wt"><span class="rel${cur?" on":""}">${relW(m)}</span>${sN(k)?`<b>Semaine ${sN(k)}</b><span class="wd">${dR(m,mEnd)}</span>`:`<b>${dR(m,mEnd)}</b>`}${cur?"":`<button data-hnow>Aujourd'hui</button>`}</div>
- <button class="ib" data-hw="1" aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>${HC.cyc===2?"":(()=>{const r=refCyc(k),pct=Math.min(100,r.tte/(HC.base*2*60)*100);return `<div class="r15 glass"><div class="r15t"><span><small>${HC.cyc===2?"Cycle de 15 jours":"Repère 15 jours"}</small><b>du ${frD(r.start).slice(0,5)} au ${frD(r.end).slice(0,5)}</b></span><em>Semaine ${r.pos}/2</em><span class="r15v"><b>${hm(r.tte)}</b><small>sur ${HC.base*2} h</small></span></div><div class="r15b"><i style="width:${pct}%"></i></div></div>`})()}
+ <button class="ib" data-hw="1" aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>`}${HC.cyc===2?"":(()=>{const r=refCyc(k),pct=Math.min(100,r.tte/(HC.base*2*60)*100);return `<div class="r15 glass"><div class="r15t"><span><small>${HC.cyc===2?"Cycle de 15 jours":"Repère 15 jours"}</small><b>du ${frD(r.start).slice(0,5)} au ${frD(r.end).slice(0,5)}</b></span><em>Semaine ${r.pos}/2</em><span class="r15v"><b>${hm(r.tte)}</b><small>sur ${HC.base*2} h</small></span></div><div class="r15b"><i style="width:${pct}%"></i></div></div>`})()}
  <section class="hsum hud" id="hsum">${hSum(c)}</section>
  <h2 class="sec-t">Mes journées</h2>
  <div class="hdays">${W.d.map((o,i)=>hDay(o,i,c.ds[i],m,today)).join("")}</div>
